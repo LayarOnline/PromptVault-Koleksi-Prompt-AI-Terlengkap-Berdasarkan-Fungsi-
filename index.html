@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Koleksi Prompt AI Profesional Berdasarkan Fungsi - Temukan prompt terbaik untuk bisnis, marketing, coding, dan produktivitas">
+<meta name="keywords" content="prompt AI, prompt engineering, AI prompt library, bisnis, marketing, coding">
+<meta name="author" content="PromptVault">
+<meta name="robots" content="index, follow">
+<title>PromptVault — Koleksi Prompt AI Berdasarkan Fungsi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ======================================
+   CSS VARIABLES & RESET
+====================================== */
+:root {
+  --bg-primary: #070c1a;
+  --bg-secondary: #0c1428;
+  --bg-card: rgba(12, 20, 45, 0.7);
+  --bg-card-hover: rgba(18, 30, 60, 0.85);
+  --bg-glass: rgba(10, 18, 40, 0.6);
+  --bg-glass-light: rgba(20, 35, 70, 0.4);
+  --border-glass: rgba(0, 200, 255, 0.12);
+  --border-glass-hover: rgba(0, 200, 255, 0.3);
+  --text-primary: #e8edf5;
+  --text-secondary: #8899b8;
+  --text-muted: #4a5a78;
+  --accent-blue: #0077ff;
+  --accent-electric: #00b4ff;
+  --accent-cyan: #00e5ff;
+  --accent-glow: rgba(0, 180, 255, 0.15);
+  --accent-glow-strong: rgba(0, 180, 255, 0.3);
+  --success: #00e676;
+  --warning: #ffab00;
+  --danger: #ff3d71;
+  --danger-bg: rgba(255, 61, 113, 0.1);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 30px rgba(0, 180, 255, 0.1);
+  --shadow-glow-strong: 0 0 60px rgba(0, 180, 255, 0.2);
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Poppins', 'Inter', sans-serif;
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --nav-height: 70px;
+  --container-max: 1280px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-primary);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: rgba(0, 180, 255, 0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 180, 255, 0.5); }
+a { color: var(--accent-electric); text-decoration: none; transition: color var(--transition-fast); }
+a:hover { color: var(--accent-cyan); }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; font-family: inherit; border: none; outline: none; background: none; }
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: rgba(10, 18, 40, 0.8);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  width: 100%;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  outline: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent-electric);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+textarea { resize: vertical; min-height: 100px; }
+select option { background: var(--bg-secondary); color: var(--text-primary); }
+::selection { background: rgba(0, 180, 255, 0.3); color: #fff; }
+
+/* ======================================
+   BACKGROUND EFFECTS
+====================================== */
+.bg-grid {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-image:
+    linear-gradient(rgba(0, 180, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none; z-index: 0;
+}
+.bg-orb {
+  position: fixed; border-radius: 50%; filter: blur(100px);
+  pointer-events: none; z-index: 0; opacity: 0.4;
+}
+.bg-orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,119,255,0.15), transparent 70%); top: -200px; right: -200px; animation: orbFloat 20s ease-in-out infinite; }
+.bg-orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,229,255,0.1), transparent 70%); bottom: -150px; left: -150px; animation: orbFloat 25s ease-in-out infinite reverse; }
+.bg-orb-3 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(0,180,255,0.08), transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: orbFloat 18s ease-in-out infinite; }
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 30px) scale(0.95); }
+}
+
+/* ======================================
+   LAYOUT
+====================================== */
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+.page-section { padding: 80px 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+/* ======================================
+   NAVBAR
+====================================== */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height);
+  background: rgba(7, 12, 26, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-glass);
+  z-index: 1000; transition: background var(--transition-normal);
+}
+.navbar.scrolled { background: rgba(7, 12, 26, 0.95); }
+.navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.nav-logo { display: flex; align-items: center; gap: 10px; user-select: none; }
+.nav-logo-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: #fff; font-weight: 800;
+  box-shadow: 0 0 20px rgba(0, 180, 255, 0.3);
+}
+.nav-logo-text { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--text-primary); }
+.nav-logo-text span { color: var(--accent-cyan); }
+.nav-links { display: flex; align-items: center; gap: 8px; }
+.nav-link {
+  padding: 8px 16px; border-radius: var(--radius-sm); color: var(--text-secondary);
+  font-size: 0.9rem; font-weight: 500; transition: all var(--transition-fast);
+  position: relative;
+}
+.nav-link:hover, .nav-link.active { color: var(--text-primary); background: var(--bg-glass-light); }
+.nav-link.active::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 20px; height: 2px; background: var(--accent-cyan); border-radius: 1px;
+}
+.nav-fav-btn {
+  position: relative; padding: 8px 16px; border-radius: var(--radius-sm);
+  color: var(--text-secondary); font-size: 0.9rem; font-weight: 500;
+  transition: all var(--transition-fast); display: flex; align-items: center; gap: 6px;
+}
+.nav-fav-btn:hover { color: var(--text-primary); background: var(--bg-glass-light); }
+.fav-badge {
+  position: absolute; top: 2px; right: 4px; min-width: 16px; height: 16px;
+  background: var(--danger); color: #fff; font-size: 0.65rem; font-weight: 700;
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  padding: 0 4px; line-height: 1;
+}
+.mobile-toggle { display: none; padding: 8px; color: var(--text-primary); font-size: 1.3rem; }
+.mobile-menu {
+  display: none; position: fixed; top: var(--nav-height); left: 0; right: 0; bottom: 0;
+  background: rgba(7, 12, 26, 0.97); backdrop-filter: blur(20px);
+  padding: 24px; flex-direction: column; gap: 8px; z-index: 999;
+  overflow-y: auto;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu .nav-link { font-size: 1.1rem; padding: 14px 16px; }
+
+/* ======================================
+   BUTTONS
+====================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 24px; border-radius: var(--radius-sm); font-weight: 600;
+  font-size: 0.9rem; transition: all var(--transition-normal);
+  position: relative; overflow: hidden; white-space: nowrap;
+}
+.btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1));
+  opacity: 0; transition: opacity var(--transition-fast);
+}
+.btn:hover::before { opacity: 1; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-electric));
+  color: #fff; box-shadow: 0 4px 20px rgba(0, 119, 255, 0.3);
+}
+.btn-primary:hover { box-shadow: 0 6px 30px rgba(0, 119, 255, 0.5); transform: translateY(-1px); }
+.btn-secondary {
+  background: var(--bg-glass); color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+}
+.btn-secondary:hover { border-color: var(--border-glass-hover); background: var(--bg-glass-light); }
+.btn-ghost { color: var(--text-secondary); padding: 8px 12px; }
+.btn-ghost:hover { color: var(--text-primary); background: var(--bg-glass-light); }
+.btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 6px; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { box-shadow: 0 4px 20px rgba(255, 61, 113, 0.4); }
+.btn-success { background: var(--success); color: #070c1a; font-weight: 700; }
+.btn-icon {
+  width: 36px; height: 36px; padding: 0; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--text-secondary); transition: all var(--transition-fast);
+}
+.btn-icon:hover { color: var(--text-primary); background: var(--bg-glass-light); }
+.btn-icon.favorited { color: var(--warning); }
+
+/* ======================================
+   HERO
+====================================== */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding-top: var(--nav-height); position: relative; overflow: hidden;
+}
+.hero-content { text-align: center; max-width: 800px; margin: 0 auto; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 50px;
+  background: var(--bg-glass); border: 1px solid var(--border-glass);
+  font-size: 0.8rem; color: var(--accent-cyan); margin-bottom: 24px;
+  animation: fadeInUp 0.6s ease;
+}
+.hero-badge .pulse-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent-cyan);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+.hero-title {
+  font-family: var(--font-heading); font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900; line-height: 1.1; margin-bottom: 20px;
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+.hero-title .gradient-text {
+  background: linear-gradient(135deg, var(--accent-electric), var(--accent-cyan), #fff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-secondary);
+  max-width: 600px; margin: 0 auto 36px; line-height: 1.7;
+  animation: fadeInUp 0.6s ease 0.2s both;
+}
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; animation: fadeInUp 0.6s ease 0.3s both; }
+.hero-search-bar {
+  margin-top: 48px; animation: fadeInUp 0.6s ease 0.4s both;
+}
+.hero-search {
+  display: flex; align-items: center; background: var(--bg-glass);
+  border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+  padding: 6px 6px 6px 20px; max-width: 560px; margin: 0 auto;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.hero-search:focus-within { border-color: var(--accent-electric); box-shadow: var(--shadow-glow); }
+.hero-search i { color: var(--text-muted); font-size: 1.1rem; }
+.hero-search input {
+  flex: 1; border: none; background: transparent; padding: 12px; font-size: 1rem;
+  color: var(--text-primary);
+}
+.hero-search input:focus { box-shadow: none; }
+.hero-search input::placeholder { color: var(--text-muted); }
+.hero-stats {
+  display: flex; justify-content: center; gap: 48px; margin-top: 56px;
+  animation: fadeInUp 0.6s ease 0.5s both;
+}
+.hero-stat-value { font-family: var(--font-heading); font-size: 1.8rem; font-weight: 800; color: var(--accent-cyan); }
+.hero-stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ======================================
+   SECTION HEADERS
+====================================== */
+.section-header { text-align: center; margin-bottom: 48px; }
+.section-tag {
+  display: inline-block; padding: 4px 14px; border-radius: 50px;
+  background: var(--accent-glow); color: var(--accent-cyan);
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 800; margin-bottom: 12px;
+}
+.section-desc { color: var(--text-secondary); max-width: 560px; margin: 0 auto; font-size: 0.95rem; }
+
+/* ======================================
+   FILTER BAR
+====================================== */
+.filter-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  padding: 20px; background: var(--bg-glass);
+  border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+  margin-bottom: 32px; backdrop-filter: blur(10px);
+}
+.filter-search {
+  flex: 1; min-width: 220px; position: relative;
+}
+.filter-search i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+.filter-search input { padding-left: 40px; }
+.filter-select { min-width: 150px; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; width: 100%; }
+.filter-chip {
+  padding: 5px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 500;
+  background: var(--bg-glass-light); color: var(--text-secondary); border: 1px solid transparent;
+  transition: all var(--transition-fast); cursor: pointer;
+}
+.filter-chip:hover { color: var(--text-primary); border-color: var(--border-glass); }
+.filter-chip.active { background: var(--accent-glow); color: var(--accent-cyan); border-color: var(--accent-electric); }
+.filter-results-count { font-size: 0.85rem; color: var(--text-muted); margin-top: 12px; width: 100%; }
+
+/* ======================================
+   PROMPT CARDS
+====================================== */
+.prompt-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+.prompt-card {
+  background: var(--bg-card); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg); padding: 24px;
+  transition: all var(--transition-normal); position: relative;
+  backdrop-filter: blur(8px); display: flex; flex-direction: column;
+  opacity: 0; transform: translateY(20px);
+}
+.prompt-card.visible { opacity: 1; transform: translateY(0); }
+.prompt-card:hover { border-color: var(--border-glass-hover); background: var(--bg-card-hover); box-shadow: var(--shadow-glow); transform: translateY(-2px); }
+.prompt-card.visible:hover { transform: translateY(-2px); }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.card-category {
+  display: inline-block; padding: 3px 10px; border-radius: 50px;
+  font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+  background: var(--accent-glow); color: var(--accent-cyan);
+}
+.card-level {
+  display: inline-block; padding: 3px 8px; border-radius: 4px;
+  font-size: 0.65rem; font-weight: 600;
+}
+.level-pemula { background: rgba(0, 230, 118, 0.1); color: var(--success); }
+.level-menengah { background: rgba(255, 171, 0, 0.1); color: var(--warning); }
+.level-expert { background: rgba(255, 61, 113, 0.1); color: var(--danger); }
+.card-title { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+.card-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 16px; }
+.card-tag {
+  padding: 2px 8px; border-radius: 4px; font-size: 0.68rem;
+  background: rgba(255,255,255,0.04); color: var(--text-muted);
+}
+.card-actions { display: flex; gap: 8px; align-items: center; }
+.card-actions .btn { flex: 1; }
+
+/* ======================================
+   MODAL
+====================================== */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px); z-index: 2000;
+  display: none; align-items: center; justify-content: center;
+  padding: 20px; opacity: 0; transition: opacity var(--transition-normal);
+}
+.modal-overlay.open { display: flex; opacity: 1; }
+.modal {
+  background: var(--bg-secondary); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-xl); width: 100%; max-width: 700px;
+  max-height: 90vh; overflow-y: auto; position: relative;
+  transform: scale(0.95); transition: transform var(--transition-normal);
+  box-shadow: var(--shadow-glow-strong);
+}
+.modal-overlay.open .modal { transform: scale(1); }
+.modal-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 28px 28px 0; position: sticky; top: 0;
+  background: var(--bg-secondary); z-index: 1; padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-glass);
+}
+.modal-close { color: var(--text-muted); font-size: 1.2rem; padding: 4px; }
+.modal-close:hover { color: var(--text-primary); }
+.modal-body { padding: 24px 28px 28px; }
+.modal-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.modal-section { margin-bottom: 20px; }
+.modal-section-title { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.modal-prompt-text {
+  background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md); padding: 20px; font-size: 0.9rem;
+  line-height: 1.8; white-space: pre-wrap; color: var(--text-primary);
+  font-family: 'Inter', monospace;
+}
+.modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+
+/* ======================================
+   TOAST
+====================================== */
+.toast-container { position: fixed; top: 90px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  padding: 14px 20px; border-radius: var(--radius-md); font-size: 0.85rem;
+  font-weight: 500; display: flex; align-items: center; gap: 10px;
+  background: var(--bg-secondary); border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card); min-width: 260px; max-width: 400px;
+  animation: toastIn 0.3s ease;
+  backdrop-filter: blur(12px);
+}
+.toast.success { border-color: rgba(0, 230, 118, 0.3); }
+.toast.success i { color: var(--success); }
+.toast.error { border-color: rgba(255, 61, 113, 0.3); }
+.toast.error i { color: var(--danger); }
+.toast.info { border-color: rgba(0, 180, 255, 0.3); }
+.toast.info i { color: var(--accent-electric); }
+.toast-exit { animation: toastOut 0.3s ease forwards; }
+@keyframes toastIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(40px); } }
+
+/* ======================================
+   TABS
+====================================== */
+.tabs { display: flex; gap: 4px; background: var(--bg-glass); border-radius: var(--radius-md); padding: 4px; margin-bottom: 24px; overflow-x: auto; }
+.tab-btn {
+  padding: 10px 20px; border-radius: var(--radius-sm); font-size: 0.85rem;
+  font-weight: 500; color: var(--text-secondary); white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+.tab-btn:hover { color: var(--text-primary); }
+.tab-btn.active { background: var(--accent-blue); color: #fff; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeInUp 0.3s ease; }
+
+/* ======================================
+   KNOWLEDGE CENTER
+====================================== */
+.article-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.article-card {
+  background: var(--bg-card); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg); padding: 24px; cursor: pointer;
+  transition: all var(--transition-normal);
+}
+.article-card:hover { border-color: var(--border-glass-hover); box-shadow: var(--shadow-glow); transform: translateY(-2px); }
+.article-card-icon { font-size: 2rem; margin-bottom: 16px; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; background: var(--accent-glow); border-radius: var(--radius-md); color: var(--accent-cyan); }
+.article-card-title { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+.article-card-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ======================================
+   PROMPT BUILDER
+====================================== */
+.builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.builder-output {
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg); padding: 24px; min-height: 300px;
+  white-space: pre-wrap; font-size: 0.9rem; line-height: 1.7;
+  color: var(--text-secondary);
+}
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+
+/* ======================================
+   EXPORT/IMPORT
+====================================== */
+.export-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.export-card {
+  background: var(--bg-card); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg); padding: 24px; text-align: center;
+  transition: all var(--transition-normal); cursor: pointer;
+}
+.export-card:hover { border-color: var(--border-glass-hover); box-shadow: var(--shadow-glow); }
+.export-card i { font-size: 2rem; color: var(--accent-cyan); margin-bottom: 12px; }
+.export-card h4 { font-weight: 700; margin-bottom: 4px; }
+.export-card p { font-size: 0.8rem; color: var(--text-muted); }
+
+/* ======================================
+   HISTORY
+====================================== */
+.history-item {
+  display: flex; align-items: center; gap: 16px; padding: 16px;
+  background: var(--bg-card); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md); margin-bottom: 8px;
+  transition: all var(--transition-fast);
+}
+.history-item:hover { border-color: var(--border-glass-hover); }
+.history-icon { width: 40px; height: 40px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.history-icon.view { background: rgba(0, 180, 255, 0.1); color: var(--accent-electric); }
+.history-icon.copy { background: rgba(0, 230, 118, 0.1); color: var(--success); }
+.history-info { flex: 1; min-width: 0; }
+.history-title { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history-time { font-size: 0.75rem; color: var(--text-muted); }
+
+/* ======================================
+   ADMIN PANEL
+====================================== */
+.admin-login-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(16px); z-index: 5000;
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.admin-login-overlay.open { display: flex; }
+.admin-login-box {
+  background: var(--bg-secondary); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-xl); padding: 40px; width: 100%; max-width: 400px;
+  text-align: center;
+}
+.admin-login-box h3 { font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 8px; }
+.admin-login-box p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 24px; }
+.admin-login-box .form-group { text-align: left; }
+.login-error { color: var(--danger); font-size: 0.8rem; margin-top: 8px; min-height: 20px; }
+.login-lockout { color: var(--warning); font-size: 0.85rem; margin-top: 12px; }
+
+.admin-panel-overlay {
+  position: fixed; inset: 0; background: var(--bg-primary);
+  z-index: 4000; display: none; overflow: hidden;
+}
+.admin-panel-overlay.open { display: flex; flex-direction: column; }
+.admin-topbar {
+  height: 60px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-glass);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 24px; flex-shrink: 0;
+}
+.admin-topbar-left { display: flex; align-items: center; gap: 12px; }
+.admin-topbar-left h3 { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; }
+.admin-topbar-left h3 span { color: var(--accent-cyan); }
+.admin-body { display: flex; flex: 1; overflow: hidden; }
+.admin-sidebar {
+  width: 240px; background: var(--bg-secondary); border-right: 1px solid var(--border-glass);
+  padding: 16px 12px; flex-shrink: 0; overflow-y: auto;
+}
+.admin-nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  border-radius: var(--radius-sm); color: var(--text-secondary);
+  font-size: 0.85rem; font-weight: 500; transition: all var(--transition-fast);
+  margin-bottom: 2px; width: 100%;
+}
+.admin-nav-item:hover { color: var(--text-primary); background: var(--bg-glass-light); }
+.admin-nav-item.active { color: var(--accent-cyan); background: var(--accent-glow); }
+.admin-nav-item i { width: 18px; text-align: center; }
+.admin-content { flex: 1; padding: 24px; overflow-y: auto; }
+.admin-stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.admin-stat-card {
+  background: var(--bg-card); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg); padding: 20px;
+}
+.admin-stat-card .stat-icon { font-size: 1.3rem; margin-bottom: 10px; }
+.admin-stat-card .stat-value { font-family: var(--font-heading); font-size: 1.8rem; font-weight: 800; }
+.admin-stat-card .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+.admin-table-wrap { overflow-x: auto; }
+.admin-table {
+  width: 100%; border-collapse: collapse; font-size: 0.85rem;
+}
+.admin-table th {
+  text-align: left; padding: 12px 16px; font-weight: 600;
+  color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;
+  letter-spacing: 0.5px; border-bottom: 1px solid var(--border-glass);
+}
+.admin-table td {
+  padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.03);
+  color: var(--text-secondary); vertical-align: middle;
+}
+.admin-table tr:hover td { background: var(--bg-glass-light); }
+.admin-table .td-title { color: var(--text-primary); font-weight: 500; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status-badge { padding: 3px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 600; }
+.status-active { background: rgba(0,230,118,0.1); color: var(--success); }
+.status-archived { background: rgba(255,171,0,0.1); color: var(--warning); }
+.admin-form-modal .modal { max-width: 600px; }
+.chart-container { background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; }
+.chart-container h4 { font-weight: 700; margin-bottom: 16px; }
+
+/* ======================================
+   FAVORITES VIEW
+====================================== */
+.empty-state { text-align: center; padding: 60px 20px; }
+.empty-state i { font-size: 3rem; color: var(--text-muted); margin-bottom: 16px; }
+.empty-state h3 { font-family: var(--font-heading); font-weight: 700; margin-bottom: 8px; }
+.empty-state p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* ======================================
+   FOOTER
+====================================== */
+.footer {
+  border-top: 1px solid var(--border-glass); padding: 40px 0;
+  background: rgba(7, 12, 26, 0.5);
+}
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-left { display: flex; align-items: center; gap: 10px; }
+.footer-text { color: var(--text-muted); font-size: 0.8rem; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { color: var(--text-muted); font-size: 0.8rem; }
+.footer-links a:hover { color: var(--accent-cyan); }
+
+/* ======================================
+   LOADING SKELETON
+====================================== */
+.skeleton { background: linear-gradient(90deg, var(--bg-glass) 25%, var(--bg-glass-light) 50%, var(--bg-glass) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-sm); }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ======================================
+   RESPONSIVE
+====================================== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+  .hero-stats { gap: 24px; }
+  .hero-stat-value { font-size: 1.4rem; }
+  .prompt-grid { grid-template-columns: 1fr; }
+  .filter-bar { flex-direction: column; }
+  .filter-search { min-width: 100%; }
+  .filter-select { min-width: 100%; }
+  .builder-grid { grid-template-columns: 1fr; }
+  .admin-sidebar { width: 60px; padding: 12px 6px; }
+  .admin-nav-item span { display: none; }
+  .admin-nav-item { justify-content: center; padding: 12px; }
+  .admin-nav-item i { width: auto; }
+  .modal { border-radius: var(--radius-lg); }
+  .modal-header, .modal-body { padding-left: 20px; padding-right: 20px; }
+  .export-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; }
+  .export-grid { grid-template-columns: 1fr; }
+  .admin-stat-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ======================================
+   PRINT
+====================================== */
+@media print {
+  .navbar, .footer, .filter-bar, .card-actions, .modal-actions, .bg-grid, .bg-orb, .toast-container { display: none !important; }
+  body { background: #fff; color: #000; }
+  .modal-overlay { position: static; display: block !important; opacity: 1; background: none; backdrop-filter: none; }
+  .modal { max-width: 100%; border: none; box-shadow: none; background: #fff; }
+  .modal-prompt-text { background: #f5f5f5; border: 1px solid #ddd; color: #000; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background Effects -->
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ======================================
+     NAVBAR
+====================================== -->
+<nav class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <div class="nav-logo" id="navLogo" title="PromptVault">
+      <div class="nav-logo-icon">P</div>
+      <div class="nav-logo-text">Prompt<span>Vault</span></div>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link active" data-page="home">Beranda</button>
+      <button class="nav-link" data-page="prompts">Prompt</button>
+      <button class="nav-link" data-page="builder">Builder</button>
+      <button class="nav-link" data-page="knowledge">Knowledge</button>
+      <button class="nav-link" data-page="tools">Tools</button>
+      <button class="nav-fav-btn" data-page="favorites">
+        <i class="fas fa-star"></i> Favorit
+        <span class="fav-badge" id="favBadge" style="display:none">0</span>
+      </button>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="nav-link active" data-page="home"><i class="fas fa-home"></i> Beranda</button>
+  <button class="nav-link" data-page="prompts"><i class="fas fa-layer-group"></i> Prompt</button>
+  <button class="nav-link" data-page="builder"><i class="fas fa-wand-magic-sparkles"></i> Builder</button>
+  <button class="nav-link" data-page="knowledge"><i class="fas fa-book"></i> Knowledge</button>
+  <button class="nav-link" data-page="tools"><i class="fas fa-toolbox"></i> Tools</button>
+  <button class="nav-link" data-page="favorites"><i class="fas fa-star"></i> Favorit</button>
+  <button class="nav-link" data-page="history"><i class="fas fa-clock-rotate-left"></i> Riwayat</button>
+</div>
+
+<!-- ======================================
+     MAIN CONTENT
+====================================== -->
+<main id="mainContent">
+
+  <!-- HOME PAGE -->
+  <div class="page-view active" id="page-home">
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          Lebih dari 100 prompt siap pakai
+        </div>
+        <h1 class="hero-title">
+          Koleksi Prompt AI<br><span class="gradient-text">Berdasarkan Fungsi</span>
+        </h1>
+        <p class="hero-subtitle">
+          Temukan prompt terbaik untuk bisnis, marketing, coding, website, pendidikan, AI automation, dan produktivitas.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-page="prompts"><i class="fas fa-compass"></i> Jelajahi Prompt</button>
+          <button class="btn btn-secondary" data-page="prompts"><i class="fas fa-search"></i> Cari Prompt</button>
+        </div>
+        <div class="hero-search-bar">
+          <div class="hero-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="heroSearch" placeholder="Cari prompt berdasarkan fungsi, kategori, atau kata kunci..." aria-label="Cari prompt">
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hero-stat-value" id="statPrompts">0</div><div class="hero-stat-label">Prompt</div></div>
+          <div><div class="hero-stat-value" id="statCategories">0</div><div class="hero-stat-label">Kategori</div></div>
+          <div><div class="hero-stat-value" id="statArticles">0</div><div class="hero-stat-label">Artikel</div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PROMPTS PAGE -->
+  <div class="page-view" id="page-prompts">
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Library</span>
+          <h2 class="section-title">Jelajahi Koleksi Prompt</h2>
+          <p class="section-desc">Temukan prompt profesional yang telah dikurasi untuk berbagai kebutuhan</p>
+        </div>
+        <div class="filter-bar" id="filterBar">
+          <div class="filter-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="filterSearch" placeholder="Cari prompt..." aria-label="Filter pencarian">
+          </div>
+          <select class="filter-select" id="filterCategory" aria-label="Filter kategori">
+            <option value="">Semua Kategori</option>
+          </select>
+          <select class="filter-select" id="filterLevel" aria-label="Filter level">
+            <option value="">Semua Level</option>
+            <option value="Pemula">Pemula</option>
+            <option value="Menengah">Menengah</option>
+            <option value="Expert">Expert</option>
+          </select>
+          <div class="filter-chips" id="filterChips"></div>
+          <div class="filter-results-count" id="filterResultsCount"></div>
+        </div>
+        <div class="prompt-grid" id="promptGrid"></div>
+        <div class="empty-state" id="noResults" style="display:none">
+          <i class="fas fa-search"></i>
+          <h3>Tidak Ditemukan</h3>
+          <p>Coba ubah kata kunci atau filter pencarian Anda</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BUILDER PAGE -->
+  <div class="page-view" id="page-builder">
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Generator</span>
+          <h2 class="section-title">Prompt Builder</h2>
+          <p class="section-desc">Buat prompt otomatis berdasarkan kebutuhan Anda</p>
+        </div>
+        <div class="builder-grid">
+          <div>
+            <div class="form-group">
+              <label class="form-label">Tujuan Prompt</label>
+              <input type="text" id="builderGoal" placeholder="Contoh: Membuat business plan untuk startup teknologi">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Industri</label>
+              <select id="builderIndustry">
+                <option value="">Pilih Industri</option>
+                <option value="Teknologi">Teknologi</option>
+                <option value="Makanan & Minuman">Makanan & Minuman</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Pendidikan">Pendidikan</option>
+                <option value="Kesehatan">Kesehatan</option>
+                <option value="Properti">Properti</option>
+                <option value="Keuangan">Keuangan</option>
+                <option value="E-Commerce">E-Commerce</option>
+                <option value="Jasa">Jasa</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Target Audiens</label>
+              <input type="text" id="builderAudience" placeholder="Contoh: Pengusaha muda 25-35 tahun">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Format Output</label>
+              <select id="builderFormat">
+                <option value="Struktur terperinci dengan poin-poin">Struktur Terperinci</option>
+                <option value="Paragraf naratif yang mengalir">Paragraf Naratif</option>
+                <option value="Tabel perbandingan yang jelas">Tabel</option>
+                <option value="Langkah demi langkah (step-by-step)">Step-by-Step</option>
+                <option value="Format checklist yang praktis">Checklist</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tone & Gaya</label>
+              <select id="builderTone">
+                <option value="Profesional dan formal">Profesional</option>
+                <option value="Casual dan friendly">Casual</option>
+                <option value="Persuasif dan menjual">Persuasif</option>
+                <option value="Edukatif dan informatif">Edukatif</option>
+                <option value="Kreatif dan inspiratif">Kreatif</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="builderGenerate" style="width:100%;margin-top:8px"><i class="fas fa-wand-magic-sparkles"></i> Generate Prompt</button>
+          </div>
+          <div>
+            <div class="form-label" style="margin-bottom:8px">Hasil Prompt</div>
+            <div class="builder-output" id="builderOutput">Isi form di sebelah kiri lalu klik "Generate Prompt" untuk membuat prompt otomatis...</div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn btn-secondary btn-sm" id="builderCopy" style="flex:1"><i class="fas fa-copy"></i> Salin</button>
+              <button class="btn btn-secondary btn-sm" id="builderSave" style="flex:1"><i class="fas fa-star"></i> Simpan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- KNOWLEDGE PAGE -->
+  <div class="page-view" id="page-knowledge">
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Belajar</span>
+          <h2 class="section-title">Knowledge Center</h2>
+          <p class="section-desc">Pelajari teknik prompt engineering untuk mendapatkan hasil terbaik dari AI</p>
+        </div>
+        <div class="article-grid" id="articleGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TOOLS PAGE -->
+  <div class="page-view" id="page-tools">
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Utilitas</span>
+          <h2 class="section-title">Tools & Export</h2>
+          <p class="section-desc">Kelola, ekspor, dan impor koleksi prompt Anda</p>
+        </div>
+        <div class="tabs" id="toolsTabs">
+          <button class="tab-btn active" data-tab="export">Export</button>
+          <button class="tab-btn" data-tab="import">Import</button>
+          <button class="tab-btn" data-tab="history">Riwayat</button>
+        </div>
+        <div class="tab-panel active" id="tab-export">
+          <h3 style="font-weight:700;margin-bottom:16px">Export Koleksi</h3>
+          <div class="export-grid">
+            <div class="export-card" data-export="json">
+              <i class="fas fa-file-code"></i>
+              <h4>JSON</h4>
+              <p>Format data lengkap</p>
+            </div>
+            <div class="export-card" data-export="txt">
+              <i class="fas fa-file-lines"></i>
+              <h4>TXT</h4>
+              <p>Format teks biasa</p>
+            </div>
+            <div class="export-card" data-export="csv">
+              <i class="fas fa-file-csv"></i>
+              <h4>CSV</h4>
+              <p>Format spreadsheet</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-import">
+          <h3 style="font-weight:700;margin-bottom:16px">Import Data</h3>
+          <div style="max-width:500px">
+            <div class="form-group">
+              <label class="form-label">Pilih File (JSON atau TXT)</label>
+              <input type="file" id="importFile" accept=".json,.txt" style="padding:12px">
+            </div>
+            <button class="btn btn-primary" id="importBtn"><i class="fas fa-upload"></i> Import</button>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-history">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h3 style="font-weight:700">Riwayat Aktivitas</h3>
+            <button class="btn btn-ghost btn-sm" id="clearHistory"><i class="fas fa-trash"></i> Hapus Semua</button>
+          </div>
+          <div id="historyList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FAVORITES PAGE -->
+  <div class="page-view" id="page-favorites">
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Koleksi</span>
+          <h2 class="section-title">Prompt Favorit</h2>
+          <p class="section-desc">Prompt yang Anda simpan untuk akses cepat</p>
+        </div>
+        <div class="prompt-grid" id="favGrid"></div>
+        <div class="empty-state" id="noFavorites">
+          <i class="fas fa-star"></i>
+          <h3>Belum Ada Favorit</h3>
+          <p>Klik ikon bintang pada prompt untuk menambahkan ke favorit</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- HISTORY PAGE (mobile) -->
+  <div class="page-view" id="page-history">
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Aktivitas</span>
+          <h2 class="section-title">Riwayat</h2>
+          <p class="section-desc">Prompt yang pernah Anda buka dan salin</p>
+        </div>
+        <div style="margin-bottom:16px"><button class="btn btn-ghost btn-sm" id="clearHistory2"><i class="fas fa-trash"></i> Hapus Semua</button></div>
+        <div id="historyList2"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ======================================
+     DETAIL MODAL
+====================================== -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 style="font-family:var(--font-heading);font-weight:800;font-size:1.3rem" id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+      </div>
+      <button class="modal-close" id="modalClose"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">Deskripsi</div>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7" id="modalDesc"></p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Prompt Lengkap</div>
+        <div class="modal-prompt-text" id="modalPrompt"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modalCopy"><i class="fas fa-copy"></i> Copy Prompt</button>
+        <button class="btn btn-secondary" id="modalPrint"><i class="fas fa-print"></i> Print</button>
+        <button class="btn btn-secondary" id="modalFav"><i class="fas fa-star"></i> Favorit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================
+     ARTICLE DETAIL MODAL
+====================================== -->
+<div class="modal-overlay" id="articleModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 style="font-family:var(--font-heading);font-weight:800;font-size:1.2rem" id="articleModalTitle"></h2>
+      </div>
+      <button class="modal-close" id="articleModalClose"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div id="articleModalContent" style="color:var(--text-secondary);font-size:0.9rem;line-height:1.8"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================
+     ADMIN LOGIN
+====================================== -->
+<div class="admin-login-overlay" id="adminLoginOverlay">
+  <div class="admin-login-box">
+    <div style="width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.4rem;color:#fff;font-weight:900">P</div>
+    <h3>Admin Access</h3>
+    <p>Autentikasi diperlukan untuk mengakses panel admin</p>
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <input type="text" id="adminUser" placeholder="Masukkan username" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" id="adminPass" placeholder="Masukkan password">
+    </div>
+    <div class="login-error" id="loginError"></div>
+    <div class="login-lockout" id="loginLockout" style="display:none"></div>
+    <button class="btn btn-primary" id="adminLoginBtn" style="width:100%;margin-top:8px"><i class="fas fa-right-to-bracket"></i> Masuk</button>
+    <button class="btn btn-ghost" id="adminLoginCancel" style="width:100%;margin-top:8px">Batal</button>
+  </div>
+</div>
+
+<!-- ======================================
+     ADMIN PANEL
+====================================== -->
+<div class="admin-panel-overlay" id="adminPanel">
+  <div class="admin-topbar">
+    <div class="admin-topbar-left">
+      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan));display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:#fff;font-weight:800">P</div>
+      <h3>Admin <span>Dashboard</span></h3>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="font-size:0.8rem;color:var(--text-muted)" id="adminSessionTimer"></span>
+      <button class="btn btn-ghost btn-sm" id="adminLogout"><i class="fas fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-sidebar" id="adminSidebar">
+      <button class="admin-nav-item active" data-admin="stats"><i class="fas fa-chart-bar"></i> <span>Statistik</span></button>
+      <button class="admin-nav-item" data-admin="prompts"><i class="fas fa-layer-group"></i> <span>Kelola Prompt</span></button>
+      <button class="admin-nav-item" data-admin="categories"><i class="fas fa-tags"></i> <span>Kelola Kategori</span></button>
+      <button class="admin-nav-item" data-admin="articles"><i class="fas fa-newspaper"></i> <span>Kelola Artikel</span></button>
+      <button class="admin-nav-item" data-admin="backup"><i class="fas fa-database"></i> <span>Backup</span></button>
+      <button class="admin-nav-item" data-admin="settings"><i class="fas fa-gear"></i> <span>Pengaturan</span></button>
+    </div>
+    <div class="admin-content" id="adminContent"></div>
+  </div>
+</div>
+
+<!-- Admin Form Modal -->
+<div class="modal-overlay admin-form-modal" id="adminFormModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 style="font-family:var(--font-heading);font-weight:800;font-size:1.2rem" id="adminFormTitle"></h2>
+      <button class="modal-close" id="adminFormClose"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="adminFormBody"></div>
+  </div>
+</div>
+
+<!-- ======================================
+     FOOTER
+====================================== -->
+<footer class="footer" id="siteFooter">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <div class="nav-logo-icon" style="width:28px;height:28px;font-size:13px;border-radius:7px">P</div>
+      <span class="footer-text">PromptVault &copy; 2025. All rights reserved.</span>
+    </div>
+    <div class="footer-links">
+      <a href="#" data-page="home">Beranda</a>
+      <a href="#" data-page="prompts">Prompt</a>
+      <a href="#" data-page="knowledge">Knowledge</a>
+      <a href="#" data-page="tools">Tools</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ======================================
+   CONFIG MODULE
+====================================== */
+const CONFIG = {
+  APP_NAME: 'PromptVault',
+  VERSION: '1.0.0',
+  ADMIN: { USERNAME: 'admin', PASSWORD: '880088', SESSION_TIMEOUT: 30 * 60 * 1000, MAX_ATTEMPTS: 3, LOCKOUT_DURATION: 60 * 1000 },
+  DEBOUNCE_DELAY: 300,
+  BATCH_SIZE: 20,
+  DB_NAME: 'PromptVaultDB',
+  DB_VERSION: 1,
+  STORES: { PROMPTS: 'prompts', CATEGORIES: 'categories', ARTICLES: 'articles', SETTINGS: 'settings', HISTORY: 'history', STATS: 'stats' }
+};
+
+/* ======================================
+   UTILITIES MODULE
+====================================== */
+const Utils = {
+  debounce(fn, delay = CONFIG.DEBOUNCE_DELAY) {
+    let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), delay); };
+  },
+  generateId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); },
+  formatTime(ts) {
+    const d = new Date(ts), now = new Date(), diff = now - d;
+    if (diff < 60000) return 'Baru saja';
+    if (diff < 3600000) return Math.floor(diff / 60000) + ' menit lalu';
+    if (diff < 86400000) return Math.floor(diff / 3600000) + ' jam lalu';
+    return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  },
+  escapeHtml(str) { const d = document.createElement('div'); d.textContent = str; return d.innerHTML; },
+  downloadFile(content, filename, type = 'text/plain') {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+  }
+};
+
+/* ======================================
+   DATABASE MODULE (IndexedDB + LocalStorage Fallback)
+====================================== */
+const DB = {
+  _db: null,
+  _ls: { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { localStorage.setItem(k, JSON.stringify(v)); }, remove(k) { localStorage.removeItem(k); } },
+
+  async init() {
+    if (window.indexedDB) {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(CONFIG.DB_NAME, CONFIG.DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          Object.values(CONFIG.STORES).forEach(name => {
+            if (!db.objectStoreNames.contains(name)) db.createObjectStore(name, { keyPath: 'id' });
+          });
+        };
+        req.onsuccess = (e) => { DB._db = e.target.result; resolve(); };
+        req.onerror = () => { console.warn('IndexedDB gagal, menggunakan LocalStorage'); resolve(); };
+      });
+    }
+  },
+
+  _tx(store, mode = 'readonly') {
+    if (DB._db) return DB._db.transaction(store, mode).objectStore(store);
+    return null;
+  },
+
+  async getAll(store) {
+    const s = DB._tx(store);
+    if (s) return new Promise((res, rej) => { const r = s.getAll(); r.onsuccess = () => res(r.result); r.onerror = rej; });
+    return DB._ls.get('pv_' + store) || [];
+  },
+  async get(store, id) {
+    const s = DB._tx(store);
+    if (s) return new Promise((res, rej) => { const r = s.get(id); r.onsuccess = () => res(r.result); r.onerror = rej; });
+    const all = DB._ls.get('pv_' + store) || [];
+    return all.find(i => i.id === id) || null;
+  },
+  async put(store, item) {
+    const s = DB._tx(store, 'readwrite');
+    if (s) return new Promise((res, rej) => { const r = s.put(item); r.onsuccess = () => res(item); r.onerror = rej; });
+    const all = DB._ls.get('pv_' + store) || [];
+    const idx = all.findIndex(i => i.id === item.id);
+    if (idx >= 0) all[idx] = item; else all.push(item);
+    DB._ls.set('pv_' + store, all);
+    return item;
+  },
+  async delete(store, id) {
+    const s = DB._tx(store, 'readwrite');
+    if (s) return new Promise((res, rej) => { const r = s.delete(id); r.onsuccess = () => res(); r.onerror = rej; });
+    const all = DB._ls.get('pv_' + store) || [];
+    DB._ls.set('pv_' + store, all.filter(i => i.id !== id));
+  },
+  async putAll(store, items) {
+    const s = DB._tx(store, 'readwrite');
+    if (s) { items.forEach(i => s.put(i)); return; }
+    DB._ls.set('pv_' + store, items);
+  },
+  async count(store) {
+    const s = DB._tx(store);
+    if (s) return new Promise((res, rej) => { const r = s.count(); r.onsuccess = () => res(r.result); r.onerror = rej; });
+    return (DB._ls.get('pv_' + store) || []).length;
+  }
+};
+
+/* ======================================
+   DATA: CATEGORIES
+====================================== */
+const DEFAULT_CATEGORIES = [
+  'Bisnis','Marketing','Website','Coding','Pendidikan','Produktivitas','Desain',
+  'AI Automation','Keuangan','Trading','UMKM','YouTube','Ebook','Landing Page',
+  'Company Profile','Marketplace','Sekolah','Pesantren','Properti','Ekspor Impor'
+];
+
+/* ======================================
+   DATA: ARTICLES
+====================================== */
+const DEFAULT_ARTICLES = [
+  { id: 'art-1', title: 'Cara Membuat Prompt yang Efektif', icon: 'fa-lightbulb', desc: 'Panduan dasar membuat prompt yang menghasilkan output berkualitas tinggi dari AI.',
+    content: `## Cara Membuat Prompt yang Efektif\n\nMembuat prompt yang baik adalah keterampilan fundamental dalam era AI. Berikut panduan lengkapnya:\n\n### 1. Spesifik dan Jelas\nJangan buat prompt yang ambigu. Tentukan dengan jelas apa yang Anda inginkan.\n\n**Buruk:** "Tulis tentang marketing"\n**Baik:** "Tulis strategi marketing digital untuk UMKM makanan di Jakarta dengan budget 5 juta/bulan"\n\n### 2. Berikan Konteks\nAI membutuhkan konteks untuk menghasilkan jawaban yang relevan.\n\n### 3. Tentukan Format Output\nSebutkan apakah Anda ingin tabel, poin-poin, paragraf, atau format lainnya.\n\n### 4. Berikan Contoh\nJika memungkinkan, berikan contoh output yang diinginkan.\n\n### 5. Iterasi\nJangan puas dengan hasil pertama. Perbaiki prompt Anda berdasarkan hasil sebelumnya.` },
+  { id: 'art-2', title: 'Prompt Engineering 101', icon: 'fa-gears', desc: 'Teknik-teknik dasar prompt engineering untuk mengoptimalkan hasil AI.',
+    content: `## Prompt Engineering 101\n\nPrompt engineering adalah seni dan sains merancang input untuk model AI agar menghasilkan output yang diinginkan.\n\n### Komponen Prompt\n1. **Role** - Peran yang diambil AI\n2. **Task** - Tugas yang harus dilakukan\n3. **Context** - Konteks dan latar belakang\n4. **Format** - Format output yang diharapkan\n5. **Constraints** - Batasan dan aturan\n\n### Teknik Dasar\n- **Zero-shot**: Langsung memberi instruksi tanpa contoh\n- **Few-shot**: Memberi beberapa contoh sebelum tugas\n- **Chain-of-Thought**: Meminta AI berpikir langkah demi langkah\n\n### Best Practices\n- Mulai dari instruksi sederhana, lalu komplekskan\n- Gunakan delimiter untuk memisahkan bagian\n- Spesifikkan panjang output\n- Tentukan tone dan gaya bahasa` },
+  { id: 'art-3', title: 'Chain of Thought (CoT)', icon: 'fa-link', desc: 'Teknik meminta AI untuk berpikir langkah demi langkah demi hasil yang lebih akurat.',
+    content: `## Chain of Thought (CoT)\n\nChain of Thought adalah teknik prompt engineering yang meminta model AI untuk menunjukkan proses berpikirnya langkah demi langkah.\n\n### Mengapa CoT Efektif?\n- Memaksa AI memecah masalah kompleks\n- Mengurangi kesalahan logika\n- Hasil lebih akurat dan terstruktur\n- Memudahkan verifikasi jawaban\n\n### Cara Menggunakan\nTambahkan frasa seperti:\n- "Pikirkan langkah demi langkah"\n- "Jelaskan proses berpikirmu"\n- "Berikan reasoning di setiap langkah"\n\n### Contoh\n"Selesaikan masalah ini. Pikirkan langkah demi langkah dan jelaskan reasoning di setiap tahap."\n\n### Kapan Menggunakan CoT?\n- Masalah matematika dan logika\n- Analisis data kompleks\n- Perencanaan strategis\n- Problem solving multi-langkah` },
+  { id: 'art-4', title: 'Tree of Thought (ToT)', icon: 'fa-sitemap', desc: 'Teknik eksplorasi multiple reasoning paths untuk masalah yang sangat kompleks.',
+    content: `## Tree of Thought (ToT)\n\nTree of Thought adalah evolusi dari Chain of Thought yang mengeksplorasi multiple path reasoning secara simultan.\n\n### Konsep Dasar\nAlih-alih mengikuti satu rantai pemikiran, ToT membuat pohon kemungkinan dan mengevaluasi setiap cabang.\n\n### Langkah Implementasi\n1. **Decompose** - Pecah masalah menjadi sub-masalah\n2. **Generate** - Buat beberapa kemungkinan jawaban per langkah\n3. **Evaluate** - Nilai setiap kemungkinan\n4. **Prune** - Buang jalur yang kurang menjanjikan\n5. **Continue** - Lanjutkan jalur terbaik\n\n### Kapan Menggunakan\n- Masalah yang sangat kompleks\n- Saat ada multiple valid approaches\n- Perencanaan jangka panjang\n- Creative problem solving` },
+  { id: 'art-5', title: 'ReAct: Reasoning + Acting', icon: 'fa-rotate', desc: 'Kombinasi reasoning dan action untuk interaksi AI yang lebih dinamis.',
+    content: `## ReAct: Reasoning + Acting\n\nReAct menggabungkan reasoning (berpikir) dan acting (bertindak) dalam satu kerangka kerja.\n\n### Bagaimana ReAct Bekerja\n1. **Thought** - AI memikirkan langkah selanjutnya\n2. **Action** - AI mengambil tindakan (mencari, menghitung, dll)\n3. **Observation** - AI mengamati hasil tindakan\n4. **Loop** - Kembali ke Thought berdasarkan Observation\n\n### Keunggulan\n- Lebih interaktif dan adaptif\n- Bisa menggunakan tools eksternal\n- Hasil lebih grounded pada fakta\n- Cocok untuk agent-based systems\n\n### Use Cases\n- Research assistant\n- Data analysis agent\n- Customer service bot\n- Coding assistant` },
+  { id: 'art-6', title: 'Framework AIDA', icon: 'fa-bullseye', desc: 'Attention, Interest, Desire, Action - framework klasik untuk copywriting yang efektif.',
+    content: `## Framework AIDA\n\nAIDA adalah framework copywriting yang telah terbukti efektif selama lebih dari satu abad.\n\n### A - Attention\nTangkap perhatian audiens dengan:\n- Headline yang kuat\n- Fakta mengejutkan\n- Pertanyaan provokatif\n- Statistik yang relevan\n\n### I - Interest\nBangun minat dengan:\n- Cerita yang relatable\n- Data dan bukti\n- Pain points yang dipahami\n- Informasi bernilai\n\n### D - Desire\nCiptakan keinginan dengan:\n- Benefit yang jelas\n- Social proof\n- Testimoni\n- Before/after comparison\n\n### A - Action\nMendorong tindakan dengan:\n- CTA yang jelas\n- Urgency/scarcity\n- Menghilangkan hambatan\n- Guarantee\n\n### Contoh Penggunaan dalam Prompt\n"Buatkan sales page menggunakan framework AIDA untuk produk [X] dengan target audiens [Y]"` },
+  { id: 'art-7', title: 'Framework PAS', icon: 'fa-arrow-right-arrow-left', desc: 'Problem, Agitate, Solution - framework persuasif untuk marketing.',
+    content: `## Framework PAS\n\nPAS adalah framework persuasi yang sangat efektif untuk konten marketing.\n\n### P - Problem\nIdentifikasi masalah yang dihadapi audiens:\n- Tunjukkan bahwa Anda memahami masalah mereka\n- Gunakan bahasa yang mereka gunakan\n- Buat masalah terasa real\n\n### A - Agitate\nPerparah masalah dengan menunjukkan konsekuensi:\n- Apa yang terjadi jika tidak diselesaikan?\n- Biaya kesempatan yang hilang\n- Dampak emosional\n\n### S - Solution\nPresentasikan solusi Anda:\n- Tunjukkan bagaimana solusi Anda menyelesaikan masalah\n- Berikan bukti dan hasil\n- Call to action yang jelas\n\n### Kapan Menggunakan PAS\n- Email marketing\n- Landing page\n- Iklan\n- Presentasi sales` },
+  { id: 'art-8', title: 'Framework BAB', icon: 'fa-list-ol', desc: 'Before, After, Bridge - framework storytelling untuk konten yang menarik.',
+    content: `## Framework BAB\n\nBAB adalah framework storytelling sederhana namun sangat powerful.\n\n### B - Before\nGambaran situasi sebelum:\n- "Sebelum menggunakan metode ini, saya menghabiskan 10 jam seminggu untuk..."\n- Tunjukkan kondisi yang tidak ideal\n- Buat audiens berkata "Ya, saya juga mengalami itu"\n\n### A - After\nGambaran situasi sesudah:\n- "Sekarang, saya hanya perlu 2 jam untuk..."\n- Tunjukkan transformasi yang mungkin\n- Buat audiens menginginkan hasil itu\n\n### B - Bridge\nJembatan dari Before ke After:\n- "Inilah yang saya lakukan untuk berubah..."\n- Perkenalkan metode/produk Anda\n- Jelaskan mengapa ini bekerja\n\n### Keunggulan BAB\n- Sangat natural dan tidak terasa menjual\n- Mudah diingat dan diterapkan\n- Cocok untuk social media, blog, email` },
+  { id: 'art-9', title: 'Framework RACE', icon: 'fa-flag-checkered', desc: 'Reach, Act, Convert, Engage - framework untuk digital marketing strategy.',
+    content: `## Framework RACE\n\nRACE adalah framework strategi digital marketing yang komprehensif.\n\n### R - Reach\nMembangun kesadaran:\n- SEO dan content marketing\n- Social media presence\n- Paid advertising\n- PR dan influencer marketing\n\n### A - Act\nMendorong interaksi:\n- Website engagement\n- Lead generation\n- Email signup\n- Social media engagement\n\n### C - Convert\nMengubah menjadi pelanggan:\n- Sales funnel optimization\n- Email nurturing\n- Retargeting\n- Conversion rate optimization\n\n### E - Engage\nMempertahankan pelanggan:\n- Loyalty programs\n- Community building\n- Customer service\n- Upselling dan cross-selling\n\n### Penggunaan dalam Prompt\n"Buatkan strategi digital marketing menggunakan framework RACE untuk..."` },
+  { id: 'art-10', title: 'Framework STAR', icon: 'fa-star', desc: 'Situation, Task, Action, Result - framework untuk menceritakan pencapaian.',
+    content: `## Framework STAR\n\nSTAR adalah framework untuk menyusun cerita pencapaian secara terstruktur dan meyakinkan.\n\n### S - Situation\nJelaskan situasi:\n- Konteks dan latar belakang\n- Kondisi awal\n- Tantangan yang dihadapi\n\n### T - Task\nTentukan tugas:\n- Apa yang harus dicapai?\n- Target yang ditetapkan\n- Batasan yang ada\n\n### A - Action\nJelaskan tindakan:\n- Langkah-langkah yang diambil\n- Keputusan penting yang dibuat\n- Strategi yang digunakan\n\n### R - Result\nSajikan hasil:\n- Angka dan metrik pencapaian\n- Dampak yang dihasilkan\n- Pelajaran yang dipetik\n\n### Use Cases\n- CV dan cover letter\n- Interview preparation\n- Performance review\n- Case study\n- Portofolio` }
+];
+
+/* ======================================
+   DATA: 100+ PROMPTS
+====================================== */
+const DEFAULT_PROMPTS = [
+  // BISNIS (10)
+  {id:'p1',title:'Business Plan Profesional',category:'Bisnis',desc:'Buatkan business plan lengkap untuk usaha Anda dengan analisis mendalam.',tags:['business plan','strategi','startup'],level:'Expert',status:'active',prompt:'Bertindak sebagai konsultan bisnis senior.\n\nBuatkan business plan lengkap untuk usaha [NAMA USAHA].\n\nSertakan:\n- Ringkasan Eksekutif\n- Analisis Pasar\n- SWOT Analysis\n- Analisis Kompetitor\n- Strategi Marketing\n- Struktur Organisasi\n- Proyeksi Keuangan 5 Tahun\n- Risiko dan Mitigasi\n\nGunakan data dan asumsi yang realistis.'},
+  {id:'p2',title:'Analisis SWOT Komprehensif',category:'Bisnis',desc:'Analisis SWOT mendalam untuk evaluasi posisi bisnis Anda.',tags:['swot','analisis','strategi'],level:'Menengah',status:'active',prompt:'Bertindak sebagai analis bisnis.\n\nLakukan analisis SWOT komprehensif untuk [NAMA BISNIS] di industri [INDUSTRI].\n\nUntuk setiap elemen SWOT, berikan:\n- Minimal 5 poin detail\n- Penjelasan mengapa hal tersebut relevan\n- Skor dampak (1-10)\n- Rekomendasi tindakan\n\nBuat matriks strategi SWOT (SO, WO, ST, WT) dengan rekomendasi konkret.'},
+  {id:'p3',title:'Proposal Kerjasama Bisnis',category:'Bisnis',desc:'Buat proposal kerjasama yang profesional dan meyakinkan.',tags:['proposal','kerjasama','partnership'],level:'Menengah',status:'active',prompt:'Buatkan proposal kerjasama bisnis antara [PERUSAHAAN A] dan [PERUSAHAAN B].\n\nSertakan:\n- Latar belakang kerjasama\n- Tujuan mutual benefit\n- Ruang lingkup kerjasama\n- Mekanisme kerjasama\n- Pembagian peran dan tanggung jawab\n- Timeline pelaksanaan\n- Estimasi investasi masing-masing pihak\n- Ketentuan hukum\n- Lampiran data pendukung'},
+  {id:'p4',title:'SOP (Standard Operating Procedure)',category:'Bisnis',desc:'Buat SOP terstruktur untuk operasional bisnis yang efisien.',tags:['sop','operasional','prosedur'],level:'Menengah',status:'active',prompt:'Buatkan Standard Operating Procedure (SOP) untuk proses [NAMA PROSES] di [NAMA PERUSAHAAN].\n\nFormat:\n1. Tujuan SOP\n2. Ruang Lingkup\n3. Definisi & Istilah\n4. Prosedur Langkah demi Langkah\n5. Flowchart Proses\n6. Formulir/Checklist Terkait\n7. Penanggung Jawab\n8. Revisi & Approval\n\nBuat detail dan mudah diikuti oleh tim operasional.'},
+  {id:'p5',title:'Pitch Deck Investor',category:'Bisnis',desc:'Buat konten pitch deck yang memikat untuk presentasi ke investor.',tags:['pitch deck','investor','startup'],level:'Expert',status:'active',prompt:'Buatkan konten pitch deck untuk startup [NAMA STARTUP] yang bergerak di bidang [INDUSTRI].\n\nSlide yang diperlukan (12 slide):\n1. Cover & Tagline\n2. Problem\n3. Solution\n4. Product Demo\n5. Market Size (TAM, SAM, SOM)\n6. Business Model\n7. Traction & Milestones\n8. Go-to-Market Strategy\n9. Competitive Landscape\n10. Team\n11. Financial Projections\n12. The Ask\n\nSetiap slide: judul, 3-5 poin key message, catatan presenter.'},
+  {id:'p6',title:'Analisis Kompetitor',category:'Bisnis',desc:'Lakukan analisis kompetitor yang mendalam dan actionable.',tags:['kompetitor','analisis','competitive'],level:'Menengah',status:'active',prompt:'Bertindak sebagai strategic analyst.\n\nLakukan analisis kompetitor mendalam untuk [NAMA BISNIS] terhadap 5 kompetitor utama di industri [INDUSTRI].\n\nUntuk setiap kompetitor:\n- Profile perusahaan\n- Produk/layanan utama\n- Harga dan positioning\n- Kekuatan dan kelemahan\n- Strategi marketing\n- Market share estimasi\n\nBuat matriks perbandingan dan identifikasi celah pasar yang bisa dimanfaatkan.'},
+  {id:'p7',title:'Rencana Ekspansi Bisnis',category:'Bisnis',desc:'Rencana ekspansi bisnis ke market baru atau lokasi baru.',tags:['ekspansi','growth','strategy'],level:'Expert',status:'active',prompt:'Buatkan rencana ekspansi bisnis untuk [NAMA BISNIS] yang akan ekspansi ke [TARGET MARKET/LOKASI].\n\nSertakan:\n- Analisis pasar target\n- Feasibility study singkat\n- Model ekspansi (franchise, cabang, partnership, dll)\n- Kebutuhan sumber daya\n- Timeline ekspansi 12-24 bulan\n- Budget dan proyeksi ROI\n- Risk assessment\n- KPI dan milestone'},
+  {id:'p8',title:'Job Description Profesional',category:'Bisnis',desc:'Buat job description yang menarik dan komprehensif.',tags:['hr','rekrutmen','job desc'],level:'Pemula',status:'active',prompt:'Buatkan job description profesional untuk posisi [NAMA POSISI] di [NAMA PERUSAHAAN].\n\nSertakan:\n- Informasi perusahaan\n- Ringkasan posisi\n- Tanggung jawab utama (min 8 poin)\n- Kualifikasi dan persyaratan\n- Skill yang diutamakan\n- Benefit yang ditawarkan\n- Tipe kerja (remote/hybrid/onsite)\n- Cara melamar\n\nTulis dengan tone profesional namun menarik untuk millenial dan Gen Z.'},
+  {id:'p9',title:'Laporan Keuangan Sederhana',category:'Bisnis',desc:'Buat template laporan keuangan sederhana untuk UMKM.',tags:['keuangan','laporan','umkm'],level:'Pemula',status:'active',prompt:'Buatkan template laporan keuangan sederhana untuk UMKM [NAMA USAHA].\n\nSertakan format untuk:\n- Laporan Laba Rugi (bulanan)\n- Arus Kas\n- Neraca Sederhana\n- Rasio Keuangan Utama\n\nBerikan panduan pengisian dan tips interpretasi untuk pemilik usaha tanpa background akuntansi.'},
+  {id:'p10',title:'Meeting Agenda & Minutes',category:'Bisnis',desc:'Template agenda dan notulen rapat yang efektif.',tags:['meeting','rapat','agenda'],level:'Pemula',status:'active',prompt:'Buatkan template Meeting Agenda dan Minutes untuk rapat [JENIS RAPAT] di [NAMA PERUSAHAAN].\n\nAgenda:\n- Opening (5 menit)\n- Review action items sebelumnya (10 menit)\n- Pembahasan agenda utama (30 menit)\n- Keputusan yang perlu diambil (15 menit)\n- Action items & penanggung jawab (10 menit)\n- Closing (5 menit)\n\nSertakan format notulen yang mencatat: keputusan, action items, PIC, dan deadline.'},
+
+  // MARKETING (10)
+  {id:'p11',title:'Strategi Marketing 12 Bulan',category:'Marketing',desc:'Strategi pemasaran komprehensif selama satu tahun penuh.',tags:['strategi','marketing plan','12 bulan'],level:'Expert',status:'active',prompt:'Buatkan strategi pemasaran selama 12 bulan untuk produk [NAMA PRODUK] di industri [INDUSTRI].\n\nSertakan:\n- Target bulanan (awareness, leads, conversion)\n- Strategi media sosial per platform\n- Funnel marketing lengkap\n- Facebook Ads strategy & budget\n- Google Ads strategy & budget\n- TikTok Ads strategy & budget\n- Content calendar outline\n- KPI per bulan\n- Budget total dan alokasi'},
+  {id:'p12',title:'Copywriting Iklan Facebook',category:'Marketing',desc:'Buat copy iklan Facebook yang convert tinggi.',tags:['copywriting','facebook ads','iklan'],level:'Menengah',status:'active',prompt:'Buatkan 5 variasi copy iklan Facebook untuk produk [NAMA PRODUK] dengan target audiens [TARGET AUDIENS].\n\nUntuk setiap variasi, gunakan framework berbeda:\n1. AIDA\n2. PAS\n3. BAB\n4. Direct Response\n5. Storytelling\n\nSetiap copy:\n- Headline (maks 40 karakter)\n- Primary text (maks 125 karakter untuk mobile)\n- CTA yang sesuai\n- Emoji yang relevan (jika sesuai tone)'},
+  {id:'p13',title:'Konten Instagram 30 Hari',category:'Marketing',desc:'Rencana konten Instagram lengkap untuk satu bulan.',tags:['instagram','konten','social media'],level:'Menengah',status:'active',prompt:'Buatkan content plan Instagram 30 hari untuk [NAMA BRAND] di industri [INDUSTRI].\n\nFormat tabel:\n| Hari | Tipe Konten | Topic | Caption Outline | Hashtag | Visual Direction |\n\nRasio konten:\n- 40% Edukasi\n- 30% Inspirasi\n- 20% Promosi\n- 10% Engagement\n\nSertakan 5 ide Reels dan 5 ide Carousel yang viral-potential.'},
+  {id:'p14',title:'Email Marketing Sequence',category:'Marketing',desc:'Rangkaian email marketing untuk nurture leads menjadi customer.',tags:['email','marketing','funnel'],level:'Menengah',status:'active',prompt:'Buatkan email marketing sequence (7 email) untuk nurture leads [NAMA PRODUK/JASA].\n\nEmail 1: Welcome (instant)\nEmail 2: Value/Story (day 1)\nEmail 3: Education (day 3)\nEmail 4: Social Proof (day 5)\nEmail 5: Objection Handling (day 7)\nEmail 6: Offer (day 10)\nEmail 7: Last Chance (day 12)\n\nSetiap email: subject line, preview text, body copy, CTA.'},
+  {id:'p15',title:'SEO Content Strategy',category:'Marketing',desc:'Strategi konten SEO untuk meningkatkan traffic organik.',tags:['seo','konten','organic'],level:'Expert',status:'active',prompt:'Buatkan SEO content strategy untuk website [NAMA WEBSITE] di niche [NICHE].\n\nSertakan:\n- Riset keyword utama (20 keyword)\n- Keyword mapping ke funnel stage\n- Content cluster & pillar page strategy\n- On-page SEO checklist\n- Content calendar 3 bulan\n- Link building strategy\n- Target metric (traffic, ranking, CTR)\n\nPrioritaskan keyword dengan volume menengah dan competition rendah.'},
+  {id:'p16',title:'Script Video TikTok Viral',category:'Marketing',desc:'Buat script video TikTok yang berpotensi viral.',tags:['tiktok','video','viral'],level:'Menengah',status:'active',prompt:'Buatkan 10 script video TikTok viral untuk [NAMA BRAND/PRODUK].\n\nSetiap script:\n- Hook (0-3 detik)\n- Body (3-30 detik)\n- CTA (30-60 detik)\n- Caption & hashtag\n- Visual direction\n\nGunakan pattern:\n- 3x "How to"\n- 3x "Secret/Tips"\n- 2x "Before/After"\n- 2x "Storytime"'},
+  {id:'p17',title:'Brand Guideline Ringkas',category:'Marketing',desc:'Buat brand guideline yang mudah diikuti tim marketing.',tags:['branding','guideline','identity'],level:'Menengah',status:'active',prompt:'Buatkan brand guideline ringkas untuk brand [NAMA BRAND].\n\nSertakan:\n- Brand Story & Mission\n- Brand Personality (5 traits)\n- Voice & Tone guidelines\n- Color palette (primary, secondary, accent) dengan hex code\n- Typography (heading & body)\n- Logo usage rules\n- Imagery style\n- Do\'s and Don\'ts\n- Social media templates guideline'},
+  {id:'p18',title:'Landing Page Copy',category:'Marketing',desc:'Copy landing page yang dioptimalkan untuk konversi.',tags:['landing page','copy','konversi'],level:'Menengah',status:'active',prompt:'Buatkan copy landing page untuk [NAMA PRODUK/JASA] yang menargetkan [TARGET AUDIENS].\n\nStruktur:\n1. Hero Section (headline, subheadline, CTA)\n2. Problem Section\n3. Solution Section\n4. Benefits (6 benefit)\n5. Social Proof (3 testimoni)\n6. Features vs Benefits\n7. FAQ (5 pertanyaan)\n8. Final CTA Section\n\nGunakan framework AIDA + PAS. Optimalkan untuk conversion rate.'},
+  {id:'p19',title:'Google Ads Copy',category:'Marketing',desc:'Buat copy iklan Google Ads yang meningkatkan CTR.',tags:['google ads','ppc','iklan'],level:'Menengah',status:'active',prompt:'Buatkan 10 variasi copy Google Ads untuk [NAMA PRODUK/JASA] dengan keyword utama [KEYWORD].\n\nSetiap variasi:\n- Headline 1 (30 karakter)\n- Headline 2 (30 karakter)\n- Headline 3 (30 karakter)\n- Description 1 (90 karakter)\n- Description 2 (90 karakter)\n\nVariasikan: benefit-focused, feature-focused, question-based, urgency-based, social proof-based.'},
+  {id:'p20',title:'Content Repurposing Strategy',category:'Marketing',desc:'Strategi mendaur ulang satu konten menjadi banyak format.',tags:['repurposing','konten','efisiensi'],level:'Pemula',status:'active',prompt:'Buatkan strategi content repurposing dari 1 konten utama (artikel/blog panjang) tentang [TOPIK] menjadi:\n\n- 5 post Instagram\n- 3 thread Twitter/X\n- 2 script TikTok/Reels\n- 1 LinkedIn post\n- 1 email newsletter\n- 1 podcast talking points\n- 1 infographic outline\n- 5 story Instagram\n\nBerikan detail konten untuk setiap format.'},
+
+  // WEBSITE (8)
+  {id:'p21',title:'Website Company Profile Premium',category:'Website',desc:'Konsep website company profile yang profesional dan modern.',tags:['company profile','web','konsep'],level:'Menengah',status:'active',prompt:'Buatkan konsep website company profile premium untuk perusahaan [NAMA PERUSAHAAN] di industri [INDUSTRI].\n\nSertakan:\n- Sitemap lengkap\n- Hero Section (copy & visual direction)\n- Tentang Kami (struktur narasi)\n- Layanan (deskripsi 4-6 layanan)\n- Portofolio (format showcase)\n- Testimoni (layout & format)\n- CTA Section\n- Kontak & Footer\n\nTone: profesional, modern, trustworthy.'},
+  {id:'p22',title:'Struktur Website E-Commerce',category:'Website',desc:'Struktur dan fitur website e-commerce yang lengkap.',tags:['e-commerce','toko online','website'],level:'Expert',status:'active',prompt:'Buatkan struktur website e-commerce untuk toko [NAMA TOKO] yang menjual [KATEGORI PRODUK].\n\nSertakan:\n- Sitemap & user flow\n- Homepage structure\n- Katalog & kategori produk\n- Detail produk page\n- Shopping cart & checkout flow\n- User account pages\n- Search & filter system\n- Payment integration points\n- Order management\n- Admin dashboard outline'},
+  {id:'p23',title:'Website Sekolah Modern',category:'Website',desc:'Konsep website sekolah yang informatif dan menarik.',tags:['sekolah','pendidikan','website'],level:'Menengah',status:'active',prompt:'Buatkan konsep website sekolah modern untuk [NAMA SEKOLAH].\n\nHalaman yang diperlukan:\n- Beranda (hero, highlight, berita terkini)\n- Profil Sekolah (visi misi, sejarah, fasilitas)\n- Program Akademik\n- Ekstrakurikuler\n- Guru & Staff\n- Galeri\n- Pendaftaran Online\n- Kontak\n\nSertakan fitur: calon siswa portal, e-learning link, parent corner.'},
+  {id:'p24',title:'Landing Page High-Converting',category:'Website',desc:'Struktur landing page yang dioptimalkan untuk konversi tinggi.',tags:['landing page','konversi','website'],level:'Menengah',status:'active',prompt:'Buatkan struktur landing page high-converting untuk [NAMA PRODUK/JASA].\n\nStruktur:\n1. Hero dengan value proposition yang kuat\n2. Social proof bar (logo klien, angka statistik)\n3. Problem agitation section\n4. Solution & how it works (3 langkah)\n5. Key benefits dengan ikon\n6. Feature comparison table\n7. Testimonial carousel\n8. Pricing table (3 tier)\n9. FAQ accordion\n10. Final CTA dengan urgency\n\nOptimalkan untuk mobile-first.'},
+  {id:'p25',title:'Website Marketplace',category:'Website',desc:'Konsep website marketplace untuk menghubungkan penjual dan pembeli.',tags:['marketplace','platform','website'],level:'Expert',status:'active',prompt:'Buatkan konsep website marketplace untuk niche [NICHE MARKETPLACE].\n\nSertakan:\n- Platform model (C2C, B2B, B2C)\n- User roles & permissions\n- Vendor onboarding flow\n- Product listing & catalog\n- Search & discovery\n- Order & payment flow\n- Rating & review system\n- Commission structure\n- Dispute resolution\n- Admin features\n\nPertimbangkan UX untuk 2 sisi: buyer dan seller.'},
+  {id:'p26',title:'Website Properti',category:'Website',desc:'Website listing properti dengan fitur pencarian yang canggih.',tags:['properti','real estate','website'],level:'Menengah',status:'active',prompt:'Buatkan konsep website properti untuk [NAMA PERUSAHAAN PROPERTI].\n\nFitur utama:\n- Advanced search (lokasi, tipe, harga, luas)\n- Property listing dengan grid/map view\n- Detail properti (galeri, spesifikasi, lokasi peta)\n- Virtual tour integration\n- KPR simulator\n- Compare properties\n- Lead capture form\n- Agent profile\n\nSertakan UX flow untuk pencarian properti.'},
+  {id:'p27',title:'Website Portfolio Kreatif',category:'Website',desc:'Website portfolio untuk menampilkan karya secara memukau.',tags:['portfolio','kreatif','personal'],level:'Pemula',status:'active',prompt:'Buatkan konsep website portfolio kreatif untuk [NAMA/PROFESI].\n\nSertakan:\n- Hero section dengan animasi impactful\n- About section (storytelling format)\n- Selected works showcase (filterable)\n- Case study template (problem, solution, result)\n- Skill/expertise section\n- Testimonial slider\n- Contact section dengan form\n\nStyle: minimal, bold typography, smooth animations.'},
+  {id:'p28',title:'Website Pesantren',category:'Website',desc:'Website pesantren yang informatif dan meyakinkan bagi calon santri.',tags:['pesantren','pendidikan','islam'],level:'Menengah',status:'active',prompt:'Buatkan konsep website pesantren untuk [NAMA PESANTREN].\n\nHalaman:\n- Beranda (hero dengan nuansa islami modern)\n- Profil (sejarah, visi misi, kiai/ustadz)\n- Program Unggulan (Tahfidz, Kitab Kuning, dll)\n- Fasilitas (foto & deskripsi)\n- Kehidupan Santri (daily routine, activities)\n- Pendaftaran (form online, persyaratan, biaya)\n- Alumni (testimoni & pencapaian)\n- Donasi\n- Kontak & lokasi peta'},
+
+  // CODING (10)
+  {id:'p29',title:'Generator Single HTML App',category:'Coding',desc:'Buat aplikasi lengkap dalam satu file HTML.',tags:['html','single file','app'],level:'Expert',status:'active',prompt:'Buatkan aplikasi lengkap dalam satu file HTML.\n\nPersyaratan:\n- Responsive & mobile-friendly\n- Modern UI dengan dark mode\n- Vanilla JavaScript (tanpa framework)\n- CSS3 dengan animasi\n\nFitur:\n[TULISKAN FITUR YANG DIINGINKAN]\n\nGunakan:\n- CSS Grid & Flexbox\n- CSS Custom Properties\n- IntersectionObserver\n- LocalStorage untuk data\n- Clean, modular code structure'},
+  {id:'p30',title:'REST API Design',category:'Coding',desc:'Desain REST API yang well-structured dan dokumentasi lengkap.',tags:['api','rest','backend'],level:'Expert',status:'active',prompt:'Buatkan desain REST API lengkap untuk aplikasi [NAMA APLIKASI].\n\nSertakan:\n- Endpoint list (method, path, description)\n- Request/Response format (JSON schema)\n- Authentication & Authorization\n- Error handling standards\n- Pagination & filtering\n- Rate limiting\n- Versioning strategy\n- Contoh curl command untuk setiap endpoint'},
+  {id:'p31',title:'Database Schema Design',category:'Coding',desc:'Desain skema database yang normalized dan scalable.',tags:['database','schema','sql'],level:'Expert',status:'active',prompt:'Buatkan desain database schema untuk sistem [NAMA SISTEM].\n\nSertakan:\n- ER Diagram (dalam bentuk teks)\n- Daftar tabel dengan kolom, tipe data, constraint\n- Primary & Foreign Keys\n- Index yang diperlukan\n- Query SQL untuk pembuatan tabel\n- 10 contoh query operasional (SELECT, JOIN, dll)\n- Pertimbangan performa dan scaling'},
+  {id:'p32',title:'React Component Library',category:'Coding',desc:'Buat komponen React yang reusable dan well-documented.',tags:['react','component','frontend'],level:'Expert',status:'active',prompt:'Buatkan React component library untuk [NAMA PROJECT].\n\nKomponen yang dibutuhkan:\n- Button (variant, size, loading state)\n- Input (validation, error state)\n- Modal (accessibility)\n- Table (sorting, pagination)\n- Card\n- Dropdown\n- Toast notification\n\nSetiap komponen:\n- TypeScript interface\n- Props documentation\n- Usage example\n- Accessibility considerations\n- Unit test outline'},
+  {id:'p33',title:'Python Data Pipeline',category:'Coding',desc:'Buat pipeline data otomatis menggunakan Python.',tags:['python','data','pipeline'],level:'Expert',status:'active',prompt:'Buatkan Python data pipeline untuk [TUJUAN PIPELINE].\n\nSertakan:\n- Architecture diagram (teks)\n- Data source configuration\n- ETL process\n- Error handling & retry logic\n- Logging system\n- Scheduling mechanism\n- Monitoring & alerting\n- Code structure dengan comments\n\nGunakan: pandas, requests, sqlalchemy (atau library yang sesuai).'},
+  {id:'p34',title:'CSS Animation Library',category:'Coding',desc:'Koleksi animasi CSS siap pakai untuk berbagai kebutuhan.',tags:['css','animation','ui'],level:'Menengah',status:'active',prompt:'Buatkan koleksi CSS animations untuk UI components.\n\nAnimasi yang dibutuhkan:\n- Fade in (up, down, left, right)\n- Slide in (dari berbagai arah)\n- Scale animations\n- Stagger children animations\n- Loading spinners (5 variasi)\n- Hover effects (5 variasi)\n- Page transitions\n- Skeleton loading\n- Toast enter/exit\n- Modal enter/exit\n\nSetiap animasi: CSS keyframes + class usage + duration options.'},
+  {id:'p35',title:'Laravel CRUD Application',category:'Coding',desc:'Buat aplikasi CRUD lengkap menggunakan Laravel.',tags:['laravel','php','crud'],level:'Expert',status:'active',prompt:'Buatkan aplikasi CRUD lengkap menggunakan Laravel untuk [NAMA MODUL].\n\nSertakan:\n- Model dengan relationships & fillable\n- Migration dengan indexes\n- Controller (index, create, store, show, edit, update, destroy)\n- Form Request Validation\n- Blade views (list, form, detail)\n- Routes (web & API)\n- Middleware & Authorization\n- Pagination & search\n- File upload handling'},
+  {id:'p36',title:'JavaScript Utility Functions',category:'Coding',desc:'Koleksi utility functions JavaScript yang sering digunakan.',tags:['javascript','utility','helper'],level:'Menengah',status:'active',prompt:'Buatkan koleksi JavaScript utility functions untuk project [NAMA PROJECT].\n\nKategori:\n1. String manipulations (10 fungsi)\n2. Array operations (10 fungsi)\n3. Object operations (8 fungsi)\n4. Date/time helpers (8 fungsi)\n5. DOM helpers (8 fungsi)\n6. Number formatting (6 fungsi)\n7. Validation helpers (8 fungsi)\n8. Async utilities (5 fungsi)\n\nSetiap fungsi: JSDoc comment, parameter types, return type, contoh penggunaan.'},
+  {id:'p37',title:'Git Workflow & Commands',category:'Coding',desc:'Panduan git workflow untuk tim development.',tags:['git','version control','workflow'],level:'Pemula',status:'active',prompt:'Buatkan panduan Git workflow untuk tim development [NAMA TIM].\n\nSertakan:\n- Branching strategy (Git Flow/Trunk Based)\n- Naming convention untuk branch & commit\n- Workflow diagram (teks)\n- Command cheatsheet:\n  - Daily workflow\n  - Feature development\n  - Bug fixing\n  - Release management\n  - Emergency hotfix\n- Pull request template\n- Code review guidelines\n- Common mistakes & solutions'},
+  {id:'p38',title:'Docker Deployment Setup',category:'Coding',desc:'Setup Docker untuk deployment aplikasi.',tags:['docker','deployment','devops'],level:'Expert',status:'active',prompt:'Buatkan Docker setup untuk deployment aplikasi [TEKNOLOGI APLIKASI].\n\nSertakan:\n- Dockerfile (optimized, multi-stage)\n- docker-compose.yml (app + db + cache)\n- .dockerignore\n- Environment configuration\n- Health check\n- Volume management\n- Network configuration\n- Nginx reverse proxy config\n- SSL/HTTPS setup\n- Docker commands for deployment\n- Rollback strategy'},
+
+  // PENDIDIKAN (8)
+  {id:'p39',title:'Modul Ajar Lengkap',category:'Pendidikan',desc:'Modul ajar komprehensif untuk mata pelajaran tertentu.',tags:['modul','ajar','kurikulum'],level:'Menengah',status:'active',prompt:'Buatkan modul ajar lengkap untuk mata pelajaran [MAPEL] kelas [KELAS] sesuai Kurikulum Merdeka.\n\nSertakan:\n- Capaian Pembelajaran (CP)\n- Tujuan Pembelajaran (TP)\n- Profil Pelajar Pancasila yang ditargetkan\n- Materi pembelajaran (komprehensif)\n- Kegiatan pembelajaran (opening, core, closing)\n- Media & sumber belajar\n- Asesmen diagnostik\n- Asesmen sumatif\n- Rubrik penilaian\n- Pengayaan & remedial'},
+  {id:'p40',title:'RPP (Rencana Pelaksanaan Pembelajaran)',category:'Pendidikan',desc:'RPP yang sesuai dengan Kurikulum Merdeka.',tags:['rpp','pembelajaran','kurikulum'],level:'Menengah',status:'active',prompt:'Buatkan RPP untuk mata pelajaran [MAPEL] kelas [KELAS] materi [TOPIK].\n\nFormat Kurikulum Merdeka:\n- Identitas modul\n- Informasi umum\n- Tujuan pembelajaran\n- Pemahaman bermakna\n- Pertanyaan pemantik\n- Adaptasi pembelajaran\n- Pemilihan media\n- Asesmen\n- Refleksi guru\n\nDurasi: [JUMLAH JAM PELAJARAN] pertemuan.'},
+  {id:'p41',title:'Soal & Pembahasan Ujian',category:'Pendidikan',desc:'Kumpulan soal ujian lengkap dengan pembahasan.',tags:['soal','ujian','evaluasi'],level:'Menengah',status:'active',prompt:'Buatkan soal ujian untuk mata pelajaran [MAPEL] kelas [KELAS] materi [TOPIK].\n\nFormat:\n- 10 soal pilihan ganda\n- 5 soal isian singkat\n- 3 soal uraian\n\nSetiap soal disertai:\n- Tingkat kesulitan (mudah/sedang/sulit)\n- Kunci jawaban\n- Pembahasan lengkap\n- Indikator yang diukur\n\nDistribusi kesulitan: 30% mudah, 50% sedang, 20% sulit.'},
+  {id:'p42',title:'Silabus Digital',category:'Pendidikan',desc:'Silabus dalam format digital yang interaktif.',tags:['silabus','digital','interaktif'],level:'Pemula',status:'active',prompt:'Buatkan silabus digital untuk mata pelajaran [MAPEL] semester [SEMESTER].\n\nFormat:\n- Minggu ke- | TP | Materi | Aktivitas | Asesmen | Alokasi Waktu\n\nSertakan:\n- Pemetaan CP ke TP\n- Pemetaan TP ke materi\n- Alokasi waktu per sub-materi\n- Sumber belajar per minggu\n- Link referensi online\n- Milestone assessment'},
+  {id:'p43',title:'E-Learning Content Script',category:'Pendidikan',desc:'Script konten e-learning yang engaging dan efektif.',tags:['e-learning','konten','video'],level:'Menengah',status:'active',prompt:'Buatkan script e-learning untuk topik [TOPIK] dengan durasi total [DURASI MENIT] menit.\n\nFormat per segment (5-7 menit):\n- Hook/Opening (30 detik)\n- Konsep utama (2 menit)\n- Contoh/ilustrasi (2 menit)\n- Practice/quiz interaktif (1 menit)\n- Summary (30 detik)\n\nSertakan:\n- Visual direction untuk setiap segment\n- Text on screen\n- Quiz questions per segment\n- Discussion questions'},
+  {id:'p44',title:'Rubrik Penilaian Proyek',category:'Pendidikan',desc:'Rubrik penilaian proyek yang komprehensif dan objektif.',tags:['rubrik','penilaian','proyek'],level:'Pemula',status:'active',prompt:'Buatkan rubrik penilaian proyek untuk [NAMA PROYEK] mata pelajaran [MAPEL].\n\nAspek yang dinilai:\n1. Perencanaan (20%)\n2. Pelaksanaan (30%)\n3. Hasil/Output (25%)\n4. Presentasi (15%)\n5. Kolaborasi (10%)\n\nSetiap aspek:\n- 4 level (Sangat Baik, Baik, Cukup, Perlu Perbaikan)\n- Deskriptor detail per level\n- Skor numerik\n\nSertakan feedback template untuk siswa.'},
+  {id:'p45',title:'Panduan Skripsi',category:'Pendidikan',desc:'Panduan menyusun skripsi dari awal hingga akhir.',tags:['skripsi','tesis','akademik'],level:'Expert',status:'active',prompt:'Buatkan panduan lengkap menyusun skripsi untuk program studi [PRODI] dengan judul [JUDUL SKRIPSI].\n\nSertakan:\n- Outline BAB I-V lengkap\n- Panduan menulis setiap bab\n- Contoh rumusan masalah\n- Contoh hipotesis (jika quantitative)\n- Metodologi penelitian yang sesuai\n- Format penulisan (APA/IEEE)\n- Tips menghadapi sidang\n- Checklist sebelum sidang\n- Common mistakes & cara menghindarinya'},
+  {id:'p46',title:'Presentasi Akademik',category:'Pendidikan',desc:'Buat struktur presentasi akademik yang profesional.',tags:['presentasi','akademik','slide'],level:'Menengah',status:'active',prompt:'Buatkan struktur presentasi akademik untuk topik [TOPIK] dengan durasi [DURASI] menit.\n\nOutline slide:\n- Title slide\n- Outline\n- Background/Literature Review (3-4 slide)\n- Methodology (2-3 slide)\n- Results (4-6 slide)\n- Discussion (2-3 slide)\n- Conclusion (1 slide)\n- References (1 slide)\n- Q&A\n\nSetiap slide: judul, 3-5 bullet points, catatan presenter, saran visual.'},
+
+  // PRODUKTIVITAS (7)
+  {id:'p47',title:'Sistem Manajemen Waktu',category:'Produktivitas',desc:'Buat sistem manajemen waktu yang personalized.',tags:['waktu','manajemen','productivity'],level:'Pemula',status:'active',prompt:'Buatkan sistem manajemen waktu personalized untuk [PROFESI/ROLE] dengan tipe pekerjaan [TIPE PEKERJAAN].\n\nSertakan:\n- Time audit template\n- Prioritization framework (Eisenhower Matrix customized)\n- Daily routine template\n- Weekly planning system\n- Time blocking schedule\n- Energy management tips\n- Digital tools recommendation\n- Tracking & review system\n- Anti-procrastination techniques'},
+  {id:'p48',title:'Template Notion Workspace',category:'Produktivitas',desc:'Struktur workspace Notion untuk produktivitas maksimal.',tags:['notion','workspace','template'],level:'Menengah',status:'active',prompt:'Buatkan struktur Notion workspace untuk [TUJUAN: pribadi/bisnis/tim].\n\nDatabases yang dibutuhkan:\n- Tasks (properties, views, templates)\n- Projects (kanban, timeline, calendar views)\n- Notes/Knowledge base\n- Goals & OKRs\n- Habits tracker\n- Meeting notes\n- Reading list\n\nSertakan:\n- Page hierarchy\n- Database relations\n- Formula examples\n- Template buttons\n- Dashboard layout description'},
+  {id:'p49',title:'Meeting Efficiency Framework',category:'Produktivitas',desc:'Framework untuk membuat meeting lebih efisien dan efektif.',tags:['meeting','efisiensi','framework'],level:'Pemula',status:'active',prompt:'Buatkan meeting efficiency framework untuk [TIPE ORGANISASI].\n\nSertakan:\n- Decision tree: perlu meeting atau tidak?\n- Meeting types & format (5 tipe)\n- Pre-meeting checklist\n- During meeting facilitation guide\n- Post-meeting follow-up system\n- Async meeting alternatives\n- Meeting cost calculator\n- Metrics to track\n- 15-minute meeting template\n- Common meeting anti-patterns & solutions'},
+  {id:'p50',title:'Weekly Review System',category:'Produktivitas',desc:'Sistem review mingguan untuk terus meningkatkan produktivitas.',tags:['review','mingguan','reflection'],level:'Pemula',status:'active',prompt:'Buatkan weekly review system yang komprehensif.\n\nStruktur review (60 menit):\n1. Clear & clean (10 min)\n2. Review calendar past week (10 min)\n3. Review tasks & projects (15 min)\n4. Update goals & OKRs (10 min)\n5. Plan next week (10 min)\n6. Reflection questions (5 min)\n\nSertakan:\n- Reflection questions (10 pertanyaan)\n- Scorecard template\n- Trend tracking method\n- Monthly/quarterly integration'},
+  {id:'p51',title:'Email Management System',category:'Produktivitas',desc:'Sistem mengelola email agar tidak overwhelming.',tags:['email','manajemen','inbox zero'],level:'Pemula',status:'active',prompt:'Buatkan email management system untuk mengatasi email overload.\n\nSertakan:\n- Inbox zero methodology (adapted)\n- Email categorization system\n- Template responses (10 template)\n- Filter & label setup guide\n- Batch processing schedule\n- Email writing guidelines\n- CC/BCC etiquette\n- Unsubscribe strategy\n- Automation rules (10 rules)\n- Weekly email audit'},
+  {id:'p52',title:'Goal Setting Framework',category:'Produktivitas',desc:'Framework menetapkan dan mencapai tujuan secara sistematis.',tags:['goal','tujuan','okr'],level:'Menengah',status:'active',prompt:'Buatkan goal setting framework untuk [KONTEKS: pribadi/bisnis/tim].\n\nSertakan:\n- Vision → Yearly → Quarterly → Monthly → Weekly → Daily cascade\n- OKR template\n- SMART goal checklist\n- Goal tracking spreadsheet structure\n- Weekly check-in template\n- Pivot criteria\n- Celebration milestones\n- Common goal-setting mistakes\n- Accountability system'},
+  {id:'p53',title:'Deep Work Protocol',category:'Produktivitas',desc:'Protokol untuk mencapai kondisi deep work secara konsisten.',tags:['deep work','fokus','konsentrasi'],level:'Menengah',status:'active',prompt:'Buatkan deep work protocol untuk [PROFESI] yang sering terdistraksi.\n\nSertakan:\n- Deep work vs shallow work audit\n- Environment design checklist\n- Pre-deep work ritual (5 langkah)\n- During deep work rules\n- Post-deep work cooldown\n- Schedule blocking template\n- Distraction emergency protocol\n- Energy optimization tips\n- 30-day deep work challenge\n- Tracking metrics & improvement'},
+
+  // DESAIN (7)
+  {id:'p54',title:'Logo Profesional',category:'Desain',desc:'Konsep logo profesional dengan filosofi yang mendalam.',tags:['logo','branding','identity'],level:'Menengah',status:'active',prompt:'Buatkan konsep logo profesional untuk brand [NAMA BRAND] di industri [INDUSTRI].\n\nJelaskan:\n- Filosofi dan makna di balik desain\n- Warna utama dan psikologinya\n- Tipografi yang direkomendasikan\n- 3 variasi: full logo, icon only, wordmark\n- Penggunaan di berbagai media\n- Warna monochrome version\n- Minimum size & clear space\n- Do\'s and Don\'ts penggunaan'},
+  {id:'p55',title:'UI/UX Design Brief',category:'Desain',desc:'Buat design brief yang komprehensif untuk tim desain.',tags:['ui','ux','brief'],level:'Menengah',status:'active',prompt:'Buatkan UI/UX design brief untuk aplikasi [NAMA APLIKASI].\n\nSertakan:\n- Project overview\n- Target users (persona)\n- User journey map\n- Information architecture\n- Key user flows (5 flow utama)\n- Design requirements\n- Brand guidelines reference\n- Technical constraints\n- Deliverables expected\n- Timeline & milestones\n- Success metrics'},
+  {id:'p56',title:'Social Media Design System',category:'Desain',desc:'Sistem desain untuk konsistensi visual di media sosial.',tags:['social media','design system','visual'],level:'Menengah',status:'active',prompt:'Buatkan social media design system untuk brand [NAMA BRAND].\n\nSertakan untuk setiap platform (Instagram, TikTok, LinkedIn, Twitter/X, YouTube):\n- Template dimensions\n- Grid layout system\n- Color usage per platform\n- Typography scale\n- Icon/illustration style\n- Photo editing style\n- Story template structure\n- Post template variations\n- Consistency rules across platform'},
+  {id:'p57',title:'Presentasi Slide Design',category:'Desain',desc:'Panduan desain slide presentasi yang profesional.',tags:['presentasi','slide','design'],level:'Pemula',status:'active',prompt:'Buatkan panduan desain slide presentasi untuk [JENIS PRESENTASI] tentang [TOPIK].\n\nSertakan:\n- Master slide layout (5 layout)\n- Color palette (3-5 warna dengan hex)\n- Typography system (heading, body, caption)\n- Icon style\n- Image treatment\n- Chart & graph style\n- Spacing & alignment rules\n- Animation guidelines\n- Before/after examples\n- Common design mistakes to avoid'},
+  {id:'p58',title:'Infographic Concept',category:'Desain',desc:'Konsep infographic yang informatif dan visual menarik.',tags:['infographic','visualisasi','data'],level:'Menengah',status:'active',prompt:'Buatkan konsep infographic untuk topik [TOPIK] dengan data [DATA UTAMA].\n\nSertakan:\n- Narrative flow (top to bottom atau linear)\n- Section breakdown\n- Data visualization type per section\n- Icon/illustration needs\n- Color coding system\n- Typography hierarchy\n- Size & dimension\n- Source attribution layout\n- Alternative layouts (vertical, horizontal, interactive)'},
+  {id:'p59',title:'Packaging Design Concept',category:'Desain',desc:'Konsep desain kemasan produk yang menarik di shelf.',tags:['packaging','kemasan','produk'],level:'Expert',status:'active',prompt:'Buatkan konsep packaging design untuk produk [NAMA PRODUK] kategori [KATEGORI].\n\nSertakan:\n- Front panel layout\n- Back panel information hierarchy\n- Side panel design\n- Color strategy (shelf impact)\n- Typography system\n- Visual element placement\n- Material & finish recommendation\n- Dieline consideration\n- Regulatory compliance (halal, BPOM, dll)\n- Unboxing experience design'},
+  {id:'p60',title:'Color Palette Generator',category:'Desain',desc:'Buat palet warna yang harmonis untuk brand atau project.',tags:['warna','palette','color'],level:'Pemula',status:'active',prompt:'Buatkan color palette untuk [NAMA BRAND/PROJECT] di industri [INDUSTRI] dengan personality [PERSONALITY].\n\nSertakan:\n- Primary color (dengan hex, RGB, HSL)\n- Secondary color\n- 3 Accent colors\n- Neutral palette (5 shade)\n- Semantic colors (success, warning, error, info)\n- Gradient combinations\n- Dark mode adaptation\n- Accessibility check (WCAG contrast ratio)\n- Usage guidelines per color'},
+
+  // AI AUTOMATION (7)
+  {id:'p61',title:'AI Agent Builder',category:'AI Automation',desc:'Rancang AI Agent untuk otomatisasi tugas tertentu.',tags:['agent','ai','automation'],level:'Expert',status:'active',prompt:'Rancang AI Agent untuk tugas berikut:\n[TUGAS YANG DIINGINKAN]\n\nSertakan:\n- Agent persona & capabilities\n- Workflow diagram (teks)\n- Input specification\n- Output specification\n- Tools/API yang dibutuhkan\n- Database schema\n- Decision logic\n- Error handling\n- Monitoring & logging\n- Cost estimation\n- Deployment architecture'},
+  {id:'p62',title:'Chatbot Flow Design',category:'AI Automation',desc:'Desain alur percakapan chatbot yang intelligent.',tags:['chatbot','flow','conversation'],level:'Menengah',status:'active',prompt:'Buatkan chatbot flow design untuk [TUJUAN CHATBOT] di [NAMA BISNIS].\n\nSertakan:\n- Greeting & onboarding flow\n- Main menu navigation\n- 5 intent utama + response\n- Fallback handling\n- Human handoff trigger\n- Context management\n- Entity extraction needs\n- Personalization tokens\n- Analytics tracking points\n- Escalation matrix'},
+  {id:'p63',title:'AI Workflow Automation',category:'AI Automation',desc:'Rancang workflow otomatis menggunakan AI untuk proses bisnis.',tags:['workflow','otomatisasi','process'],level:'Expert',status:'active',prompt:'Rancang AI workflow automation untuk proses [NAMA PROSES] di [NAMA BISNIS].\n\nSertakan:\n- Current process analysis\n- Automated workflow diagram\n- AI integration points\n- Trigger conditions\n- Data transformation steps\n- Human-in-the-loop checkpoints\n- Error handling & retry\n- Tools: n8n/Make/Zapier structure\n- API connections needed\n- Performance metrics\n- Rollback procedure'},
+  {id:'p64',title:'RAG System Design',category:'AI Automation',desc:'Desain sistem RAG (Retrieval Augmented Generation).',tags:['rag','retrieval','knowledge'],level:'Expert',status:'active',prompt:'Buatkan desain RAG system untuk [USE CASE: customer support/research/education].\n\nSertakan:\n- Architecture overview\n- Document ingestion pipeline\n- Chunking strategy\n- Embedding model selection\n- Vector database setup\n- Retrieval strategy (similarity, hybrid, reranking)\n- Prompt template for RAG\n- Context window management\n- Evaluation metrics\n- Cost analysis\n- Scaling considerations'},
+  {id:'p65',title:'AI Content Pipeline',category:'AI Automation',desc:'Pipeline otomatis untuk menghasilkan konten menggunakan AI.',tags:['content','pipeline','ai'],level:'Menengah',status:'active',prompt:'Buatkan AI content pipeline untuk [TIPE KONTEN: blog/social media/email] di [NAMA BRAND].\n\nSertakan:\n- Topic research automation\n- Outline generation\n- Content drafting\n- Editing & fact-checking\n- SEO optimization\n- Image generation prompt\n- Distribution automation\n- Performance tracking\n- Tools & API integration\n- Quality control checkpoints\n- Schedule & frequency'},
+  {id:'p66',title:'Fine-tuning Plan',category:'AI Automation',desc:'Rencana fine-tuning model AI untuk use case spesifik.',tags:['fine-tuning','model','training'],level:'Expert',status:'active',prompt:'Buatkan rencana fine-tuning untuk [BASE MODEL] pada tugas [TASK].\n\nSertakan:\n- Use case analysis\n- Data requirements (jumlah, format, kualitas)\n- Data preparation pipeline\n- Training strategy (full, LoRA, QLoRA)\n- Hyperparameter recommendations\n- Evaluation dataset\n- Evaluation metrics\n- Cost estimation (compute & data)\n- Deployment plan\n- Monitoring & maintenance\n- Risk assessment'},
+  {id:'p67',title:'Multi-Agent System',category:'AI Automation',desc:'Desain sistem multi-agent yang saling berkolaborasi.',tags:['multi-agent','kolaborasi','system'],level:'Expert',status:'active',prompt:'Rancang multi-agent system untuk [TUJUAN SISTEM].\n\nSertakan:\n- Agent roles & responsibilities (min 3 agent)\n- Inter-agent communication protocol\n- Task allocation strategy\n- Shared memory/state management\n- Conflict resolution\n- Orchestration layer\n- Example conversation flow\n- Tool allocation per agent\n- Scaling strategy\n- Failure recovery'},
+
+  // KEUANGAN (7)
+  {id:'p68',title:'Perencanaan Keuangan Pribadi',category:'Keuangan',desc:'Rencana keuangan pribadi yang komprehensif.',tags:['keuangan','pribadi','planning'],level:'Menengah',status:'active',prompt:'Buatkan perencanaan keuangan pribadi untuk [PROFESI] dengan penghasilan [RANGE PENGHASILAN] per bulan.\n\nSertakan:\n- Budget allocation (50/30/20 modified)\n- Emergency fund target & strategy\n- Debt repayment plan (jika ada)\n- Insurance needs analysis\n- Investment allocation\n- Retirement planning\n- Tax optimization tips\n- Financial milestone timeline\n- Monthly tracking template\n- Common financial mistakes to avoid'},
+  {id:'p69',title:'Laporan Keuangan Startup',category:'Keuangan',desc:'Template laporan keuangan untuk startup tahap awal.',tags:['startup','laporan','financial'],level:'Expert',status:'active',prompt:'Buatkan template laporan keuangan untuk startup [NAMA STARTUP] di tahap [STAGE: pre-seed/seed/series A].\n\nSertakan:\n- Income Statement (monthly, 24 bulan)\n- Cash Flow Statement\n- Balance Sheet\n- Burn rate analysis\n- Runway calculation\n- Unit economics\n- Key financial metrics\n- Investor reporting format\n- Budget vs Actual tracking\n- Scenario analysis (optimistic, base, pessimistic)'},
+  {id:'p70',title:'Investment Portfolio Strategy',category:'Keuangan',desc:'Strategi pembentukan portfolio investasi.',tags:['investasi','portfolio','strategy'],level:'Menengah',status:'active',prompt:'Buatkan investment portfolio strategy untuk investor [PROFIL RISIKO] dengan modal [JUMLAH MODAL] dan horizon [JANGKA WAKTU].\n\nSertakan:\n- Risk assessment\n- Asset allocation model\n- Instrument selection per kelas\n- Rebalancing strategy\n- Entry & exit criteria\n- DCA vs lump sum analysis\n- Tax implications\n- Monitoring dashboard metrics\n- Market condition response plan\n- Portfolio review schedule'},
+  {id:'p71',title:'Pengelolaan Cash Flow UMKM',category:'Keuangan',desc:'Sistem pengelolaan arus kas untuk UMKM.',tags:['cash flow','umkm','arus kas'],level:'Pemula',status:'active',prompt:'Buatkan sistem pengelolaan cash flow untuk UMKM [NAMA USAHA] dengan omzet bulanan [OMZET].\n\nSertakan:\n- Cash flow forecasting template (13 minggu)\n- Receivable management\n- Payable optimization\n- Cash gap analysis\n- Working capital optimization\n- Seasonal planning\n- Emergency cash reserve\n- Simple recording system\n- Weekly cash review template\n- Common cash flow problems & solutions'},
+  {id:'p72',title:'Tax Planning Guide',category:'Keuangan',desc:'Panduan perencanaan pajak untuk efisiensi bisnis.',tags:['pajak','tax','planning'],level:'Expert',status:'active',prompt:'Buatkan tax planning guide untuk [JENIS BISNIS: PT/CV/Individual] dengan omzet tahunan [OMZET TAHUNAN].\n\nSertakan:\n- Kewajiban pajak yang berlaku\n- PPh calculation\n- PPN considerations\n- Tax deductible expenses\n- Tax optimization strategies (legal)\n- Compliance calendar\n- Tax return preparation checklist\n- Common tax mistakes\n- Record keeping requirements\n- When to consult tax professional'},
+  {id:'p73',title:'Financial Model Template',category:'Keuangan',desc:'Template financial model untuk business planning.',tags:['financial model','template','forecasting'],level:'Expert',status:'active',prompt:'Buatkan financial model untuk [NAMA BISNIS] di industri [INDUSTRI].\n\nSertakan:\n- Assumptions sheet\n- Revenue model (unit economics)\n- Cost structure (fixed & variable)\n- P&L projection (5 tahun)\n- Cash flow projection\n- Balance sheet projection\n- Key ratios & metrics\n- Sensitivity analysis table\n- Break-even analysis\n- Valuation (DCF & comparable)\n- Scenario analysis'},
+  {id:'p74',title:'Anggaran Pernikahan',category:'Keuangan',desc:'Rencana anggaran pernikahan yang realistis.',tags:['pernikahan','anggaran','wedding'],level:'Pemula',status:'active',prompt:'Buatkan anggaran pernikahan untuk budget total [JUMLAH BUDGET] dengan [JUMLAH TAMU] tamu.\n\nSertakan:\n- Budget breakdown per kategori\n- Vendor cost estimation\n- Hidden costs checklist\n- Tips negosiasi vendor\n- Payment schedule\n- Contingency fund\n- Money-saving tips per kategori\n- Priority matrix (mana yang tidak boleh compromise)\n- Tracking template\n- Post-wedding financial checklist'},
+
+  // TRADING (7)
+  {id:'p75',title:'Trading Plan Komprehensif',category:'Trading',desc:'Rencana trading yang terstruktur dan disiplin.',tags:['trading plan','strategi','disiplin'],level:'Expert',status:'active',prompt:'Buatkan trading plan komprehensif untuk trading [INSTRUMEN: saham/crypto/forex].\n\nSertakan:\n- Trading philosophy & rules\n- Market analysis framework\n- Entry criteria (setup checklist)\n- Exit criteria (take profit & stop loss)\n- Position sizing method\n- Risk management rules\n- Max daily/weekly loss limit\n- Trading journal template\n- Performance review schedule\n- Psychological preparation\n- Do\'s and Don\'ts'},
+  {id:'p76',title:'Analisis Teknikal Framework',category:'Trading',desc:'Framework analisis teknikal yang sistematis.',tags:['teknikal','analisis','chart'],level:'Menengah',status:'active',prompt:'Buatkan analisis teknikal framework untuk [INSTRUMEN].\n\nSertakan:\n- Multi-timeframe analysis approach\n- Key indicators & settings\n- Chart pattern recognition\n- Support & resistance identification\n- Volume analysis\n- Trend following strategy\n- Reversal strategy\n- Breakout strategy\n- Scoring system for setups\n- Checklist sebelum entry'},
+  {id:'p77',title:'Risk Management System',category:'Trading',desc:'Sistem manajemen risiko untuk melindungi modal trading.',tags:['risk','manajemen','proteksi'],level:'Menengah',status:'active',prompt:'Buatkan risk management system untuk trading dengan modal [JUMLAH MODAL].\n\nSertakan:\n- Position sizing calculator formula\n- Maximum risk per trade\n- Portfolio heat management\n- Correlation consideration\n- Drawdown limits\n- Recovery plan after drawdown\n- Risk-reward ratio minimum\n- Trailing stop strategy\n- Gap risk management\n- Black swan protection'},
+  {id:'p78',title:'Crypto Research Report',category:'Trading',desc:'Template riset cryptocurrency yang mendalam.',tags:['crypto','research','analisis'],level:'Expert',status:'active',prompt:'Buatkan crypto research report template untuk analisis [NAMA CRYPTO].\n\nSertakan:\n- Executive Summary\n- Project Overview\n- Team & Advisors\n- Technology Analysis\n- Tokenomics\n- Market Analysis\n- Competitive Landscape\n- Catalysts & Milestones\n- Risk Factors\n- Valuation Model\n- Investment Thesis\n- Price Targets\n- Monitoring Dashboard'},
+  {id:'p79',title:'Trading Journal Template',category:'Trading',desc:'Template jurnal trading untuk evaluasi performa.',tags:['journal','evaluasi','performa'],level:'Pemula',status:'active',prompt:'Buatkan trading journal template yang komprehensif.\n\nSetiap entry:\n- Date & time\n- Instrument & direction\n- Entry price & reason\n- Stop loss & take profit\n- Position size\n- Screenshot reference\n- Exit price & reason\n- Profit/Loss\n- Emotion before/during/after\n- Lessons learned\n\nSertakan:\n- Weekly review template\n- Monthly statistics\n- Win rate analysis\n- Average R:R tracking\n- Mistake log\n- Improvement action items'},
+  {id:'p80',title:'Trading Psychology Guide',category:'Trading',desc:'Panduan mengelola psikologi saat trading.',tags:['psikologi','mindset','emosi'],level:'Menengah',status:'active',prompt:'Buatkan trading psychology guide untuk trader [LEVEL: pemula/menengah/advanced].\n\nSertakan:\n- Common psychological biases in trading\n- Fear & greed management\n- Revenge trading prevention\n- FOMO handling techniques\n- Pre-trading routine\n- During-trading mindfulness\n- Post-trading debrief\n- Stress management techniques\n- Building trading confidence\n- When to take a break\n- Recommended reading list'},
+
+  // UMKM (7)
+  {id:'p81',title:'Business Model Canvas UMKM',category:'UMKM',desc:'Business Model Canvas yang mudah dipahami UMKM.',tags:['bmc','model','bisnis'],level:'Pemula',status:'active',prompt:'Buatkan Business Model Canvas untuk UMKM [NAMA USAHA] di bidang [BIDANG USAHA].\n\n9 blok BMC dengan penjelasan detail:\n1. Customer Segments\n2. Value Propositions\n3. Channels\n4. Customer Relationships\n5. Revenue Streams\n6. Key Resources\n7. Key Activities\n8. Key Partnerships\n9. Cost Structure\n\nGunakan bahasa sederhana. Berikan contoh konkret untuk setiap blok.'},
+  {id:'p82',title:'Strategi Digital UMKM',category:'UMKM',desc:'Strategi digitalisasi yang terjangkau untuk UMKM.',tags:['digital','strategi','transformasi'],level:'Pemula',status:'active',prompt:'Buatkan strategi digitalisasi untuk UMKM [NAMA USAHA] dengan budget [BUDGET] per bulan.\n\nSertakan:\n- Digital presence audit\n- Prioritas digitalisasi (phased approach)\n- Social media setup (platform & content)\n- Marketplace listing strategy\n- Simple website/e-commerce option\n- Digital payment integration\n- Customer database (simple CRM)\n- Online promotion (free & low cost)\n- Measurement & KPI\n- 90-day action plan'},
+  {id:'p83',title:'Pengajuan Pinjaman UMKM',category:'UMKM',desc:'Buat dokumen pengajuan pinjaman yang meyakinkan bank.',tags:['pinjaman','kredit','bank'],level:'Menengah',status:'active',prompt:'Buatkan dokumen pengajuan pinjaman UMKM untuk [NAMA USAHA] yang mengajukan pinjaman [JUMLAH] ke [NNAMA BANK].\n\nSertakan:\n- Cover letter\n- Profil usaha\n- Riwayat usaha & perkembangan\n- Laporan keuangan 2 tahun terakhir\n- Proyeksi penggunaan dana\n- Rencana pengembalian\n- Jaminan/kolateral\n- Surat pendukung\n\nFormat formal dan profesional.'},
+  {id:'p84',title:'Menu & Harga Strategis',category:'UMKM',desc:'Strategi penyusunan menu dan harga untuk F&B UMKM.',tags:['menu','harga','f&b'],level:'Pemula',status:'active',prompt:'Buatkan strategi menu dan harga untuk usaha F&B [NAMA USAHA] tipe [TIPE: restoran/kafe/warung].\n\nSertakan:\n- Menu engineering matrix (star, plowhorse, puzzle, dog)\n- Pricing methods (cost-plus, competitor, value-based)\n- Menu layout psychology\n- Upselling & cross-selling strategy\n- Signature dish development\n- Seasonal menu plan\n- Bundle/promo strategy\n- Food cost target per category'},
+  {id:'p85',title:'Standar Operasional Warung',category:'UMKM',desc:'SOP sederhana untuk warung/restoran kecil.',tags:['sop','operasional','warung'],level:'Pemula',status:'active',prompt:'Buatkan SOP sederhana untuk warung/restoran [NAMA USAHA].\n\nSertakan:\n- SOP opening (checklist)\n- SOP persiapan bahan\n- SOP memasak standar\n- SOP penyajian\n- SOP pelayanan tamu\n- SOP closing (checklist)\n- SOP kebersihan\n- SOP handling complain\n- SOP stock opname\n\nBuat simple, praktis, mudah diikuti karyawan tanpa pengalaman.'},
+  {id:'p86',title:'Promosi UMKM Modal Kecil',category:'UMKM',desc:'Ide promosi efektif dengan budget terbatas.',tags:['promosi','low budget','marketing'],level:'Pemula',status:'active',prompt:'Buatkan 20 ide promosi UMKM untuk [NAMA USAHA] di [LOKASI] dengan budget maksimal [JUMLAH] per promosi.\n\nKategorikan:\n- 5 ide promosi online gratis\n- 5 ide promosi online berbayar (murah)\n- 5 ide promosi offline\n- 5 ide kolaborasi/partnership\n\nSetiap ide:\n- Deskripsi singkat\n- Estimasi biaya\n- Expected reach/impact\n- Langkah pelaksanaan\n- Tips keberhasilan'},
+  {id:'p87',title:'Pivot Strategi UMKM',category:'UMKM',desc:'Rencana pivot saat bisnis UMKM mengalami stagnasi.',tags:['pivot','strategi','adaptasi'],level:'Menengah',status:'active',prompt:'Buatkan rencana pivot untuk UMKM [NAMA USAHA] yang mengalami [MASALAH: penurunan penjualan/stagnasi/kurang relevan].\n\nSertakan:\n- Diagnosis masalah (root cause analysis)\n- Market validation checklist\n- 5 opsi pivot dengan pro/con\n- Recommended pivot strategy\n- Implementation timeline (30-60-90 hari)\n- Budget requirement\n- Risk assessment\n- Success metrics\n- Contoh UMKM yang berhasil pivot'},
+
+  // YOUTUBE (6)
+  {id:'p88',title:'YouTube Channel Strategy',category:'YouTube',desc:'Strategi lengkap membangun channel YouTube dari nol.',tags:['youtube','channel','strategy'],level:'Menengah',status:'active',prompt:'Buatkan YouTube channel strategy untuk niche [NICHE] dengan target [TARGET AUDIENS].\n\nSertakan:\n- Channel positioning & USP\n- Content pillars (4-5 kategori)\n- Content calendar 3 bulan\n- Upload frequency & schedule\n- Thumbnail strategy\n- Title formula library (10 formula)\n- SEO optimization per video\n- Playlist strategy\n- Community tab plan\n- Monetization roadmap\n- 100 subscriber challenge plan'},
+  {id:'p89',title:'Script YouTube 10 Menit',category:'YouTube',desc:'Script video YouTube yang engaging selama 10 menit.',tags:['script','video','youtube'],level:'Menengah',status:'active',prompt:'Buatkan script YouTube video 10 menit tentang [TOPIK] untuk channel [NICHE CHANNEL].\n\nStruktur:\n- Hook (0:00-0:30) - attention grabbing\n- Intro & context (0:30-1:00)\n- Main content part 1 (1:00-3:30)\n- Retention hook (3:30-3:45)\n- Main content part 2 (3:45-7:00)\n- Bonus/extra value (7:00-8:30)\n- CTA & outro (8:30-10:00)\n\nSertakan: visual/cut direction, text on screen, B-roll suggestions.'},
+  {id:'p90',title:'YouTube Thumbnail Mastery',category:'YouTube',desc:'Panduan membuat thumbnail yang meningkatkan CTR.',tags:['thumbnail','ctr','design'],level:'Pemula',status:'active',prompt:'Buatkan panduan YouTube thumbnail mastery untuk niche [NICHE].\n\nSertakan:\n- Thumbnail anatomy (5 elemen wajib)\n- Color psychology for thumbnails\n- Font & text placement rules\n- Face expression guidelines\n- 10 thumbnail formulas dengan contoh deskripsi\n- A/B testing strategy\n- Tools recommendation (free & paid)\n- Common thumbnail mistakes\n- Thumbnail sizes for all devices\n- 20 thumbnail ideas untuk [NICHE]'},
+  {id:'p91',title:'YouTube SEO Checklist',category:'YouTube',desc:'Checklist SEO untuk setiap upload video YouTube.',tags:['seo','youtube','optimization'],level:'Menengah',status:'active',prompt:'Buatkan YouTube SEO checklist untuk setiap video upload.\n\nPre-upload:\n- Keyword research process\n- Title optimization (formula)\n- Description template\n- Tag strategy\n- Hashtag selection\n\nPost-upload:\n- Cards placement\n- End screen setup\n- Subtitle/CC\n- Chapter markers\n- Community post\n\nOngoing:\n- Comment engagement strategy\n- Analytics monitoring\n- Thumbnail A/B test\n- Ranking tracking'},
+  {id:'p92',title:'YouTube Shorts Strategy',category:'YouTube',desc:'Strategi membuat YouTube Shorts yang viral.',tags:['shorts','viral','reels'],level:'Menengah',status:'active',prompt:'Buatkan YouTube Shorts strategy untuk channel [NICHE CHANNEL].\n\nSertakan:\n- 10 viral hook patterns\n- Script templates (3 format)\n- Optimal length analysis\n- Visual style guide\n- Text overlay best practices\n- Sound/music strategy\n- Posting frequency\n- Cross-platform repurposing (TikTok, Reels)\n- Monetization of Shorts\n- 30 Shorts ideas untuk [NICHE]'},
+  {id:'p93',title:'YouTube Sponsorship Pitch',category:'YouTube',desc:'Buat pitch deck untuk mendapatkan sponsor YouTube.',tags:['sponsorship','pitch','monetisasi'],level:'Expert',status:'active',prompt:'Buatkan sponsorship pitch untuk channel YouTube [NAMA CHANNEL] dengan [JUMLAH SUBSCRIBER] subscribers.\n\nSertakan:\n- Channel overview & stats\n- Audience demographics\n- Content style & values\n- Sponsorship options (dedicated, integrated, mention)\n- Pricing structure\n- Past performance data\n- Testimonial from past sponsors\n- Production quality showcase\n- Contract terms outline\n- Contact & next steps'},
+
+  // EBOOK (6)
+  {id:'p94',title:'Ebook Outline Generator',category:'Ebook',desc:'Buat outline ebook yang terstruktur dan komprehensif.',tags:['ebook','outline','buku'],level:'Menengah',status:'active',prompt:'Buatkan outline ebook lengkap untuk topik [TOPIK] dengan target [JUMLAH] halaman.\n\nSertakan:\n- Judul & subtitle options (5)\n- Target reader persona\n- Book structure (Front matter, Chapters, Back matter)\n- Chapter outline (setiap chapter: title, key points, estimated pages)\n- Call-to-action placement\n- Bonus material ideas\n- Appendix content\n\nPastikan alur logis dan build-up dari chapter ke chapter.'},
+  {id:'p95',title:'Ebook Writing Guide',category:'Ebook',desc:'Panduan menulis ebook dari nol hingga publish.',tags:['menulis','panduan','publishing'],level:'Pemula',status:'active',prompt:'Buatkan panduan menulis ebook untuk pemula tentang topik [TOPIK].\n\nSertakan:\n- Pre-writing phase (research, outline, tools)\n- Writing phase (daily routine, word count targets)\n- Editing phase (self-edit checklist)\n- Design phase (cover, layout, formatting)\n- Publishing phase (platform comparison)\n- Launch phase (pre-launch, launch day, post-launch)\n- Marketing phase (long-term promotion)\n\nTimeline: 30 hari dari konsep ke publish.'},
+  {id:'p96',title:'Ebook Marketing Plan',category:'Ebook',desc:'Rencana pemasaran ebook untuk mendapatkan pembaca.',tags:['marketing','ebook','promosi'],level:'Menengah',status:'active',prompt:'Buatkan marketing plan untuk ebook [JUDUL EBOOK] di niche [NICHE].\n\nSertakan:\n- Pre-launch (30 hari sebelum): landing page, email list, teaser\n- Launch week: activities per hari\n- Post-launch (30 hari setelah): ongoing promotion\n- Free chapter strategy\n- Review request campaign\n- Social media content plan\n- Partnership/collaboration opportunities\n- Paid promotion budget allocation\n- Revenue target & tracking'},
+  {id:'p97',title:'Lead Magnet Ebook',category:'Ebook',desc:'Buat ebook sebagai lead magnet yang konversi tinggi.',tags:['lead magnet','konversi','ebook'],level:'Menengah',status:'active',prompt:'Buatkan konsep lead magnet ebook untuk [NAMA BISNIS] untuk mengumpulkan email leads.\n\nSertakan:\n- Topik yang paling converting untuk target audiens\n- Judul yang click-worthy\n- Outline (fokus pada quick wins)\n- Length recommendation (pages)\n- Design style guide\n- Landing page copy\n- Opt-in form design\n- Thank you page\n- Email sequence setelah download\n- Upsell/cross-sell integration'},
+  {id:'p98',title:'Ebook Chapter Template',category:'Ebook',desc:'Template untuk menulis setiap chapter ebook.',tags:['template','chapter','menulis'],level:'Pemula',status:'active',prompt:'Buatkan template untuk menulis satu chapter ebook.\n\nStruktur:\n1. Chapter opening hook (1 paragraf)\n2. Chapter overview (apa yang akan dipelajari)\n3. Main content (3-5 sub-sections)\n4. Real example/case study\n5. Key takeaways (3-5 poin)\n6. Action steps (homework untuk reader)\n7. Transition ke chapter berikutnya\n\nSertakan: writing tips per section, estimated word count, formatting guide.'},
+  {id:'p99',title:'Ebook to Course Conversion',category:'Ebook',desc:'Ubah ebook menjadi online course yang lebih valuable.',tags:['course','konversi','online'],level:'Expert',status:'active',prompt:'Buatkan rencana konversi ebook [TOPIK EBOOK] menjadi online course.\n\nSertakan:\n- Content audit (apa yang perlu ditambah/diubah)\n- Course structure (modules & lessons)\n- Video script outline per lesson\n- Worksheet & exercise design\n- Quiz & assessment creation\n- Community element\n- Pricing strategy\n- Platform recommendation\n- Launch plan\n- Upsell/downsell funnel'},
+
+  // LANDING PAGE (tambahan) (5)
+  {id:'p100',title:'Landing Page SaaS',category:'Landing Page',desc:'Landing page khusus untuk produk SaaS.',tags:['saas','landing page','subscription'],level:'Expert',status:'active',prompt:'Buatkan copy dan struktur landing page SaaS untuk produk [NAMA PRODUK SaaS].\n\nSertakan:\n- Hero: value proposition, social proof bar, CTA\n- Problem section dengan pain points\n- Solution: how it works (3 steps)\n- Feature highlights (8 features dengan ikon)\n- Screenshot/demo section\n- Pricing table (3 tiers: Free/Pro/Enterprise)\n- Testimonial grid (6 testimoni)\n- FAQ (8 pertanyaan)\n- Integration logos\n- Final CTA\n\nOptimalkan untuk SaaS metrics: trial signup, demo request.'},
+  {id:'p101',title:'Landing Page Event',category:'Landing Page',desc:'Landing page untuk mempromosikan event/sekolah/webinar.',tags:['event','webinar','pendaftaran'],level:'Menengah',status:'active',prompt:'Buatkan landing page untuk event [NAMA EVENT] yang akan diadakan pada [TANGGAL].\n\nSertakan:\n- Hero: event name, date, location, CTA daftar\n- Speaker/mentor profiles\n- What you\'ll learn (6 poin)\n- Agenda/schedule\n- Who should attend\n- Early bird pricing\n- Testimonial peserta sebelumnya\n- FAQ\n- Countdown urgency element\n- Partner/sponsor logos'},
+  {id:'p102',title:'Landing Page Aplikasi Mobile',category:'Landing Page',desc:'Landing page untuk mempromosikan aplikasi mobile.',tags:['mobile','app','download'],level:'Menengah',status:'active',prompt:'Buatkan landing page untuk aplikasi mobile [NAMA APP] di platform [iOS/Android/Both].\n\nSertakan:\n- Hero: app name, tagline, mockup, download buttons\n- Key features (6 fitur dengan screenshot)\n- How it works (3 langkah)\n- User reviews (App Store/Play Store style)\n- Stats (downloads, rating, users)\n- Comparison vs competitors\n- Pricing (if freemium)\n- FAQ\n- Download CTA\n\nOptimalkan untuk App Store/Play Store conversion.'},
+  {id:'p103',title:'Landing Page Konsultasi',category:'Landing Page',desc:'Landing page untuk jasa konsultasi profesional.',tags:['konsultasi','jasa','booking'],level:'Menengah',status:'active',prompt:'Buatkan landing page untuk jasa konsultasi [BIDANG KONSULTASI] oleh [NAMA KONSULTAN].\n\nSertakan:\n- Hero: personal branding, expertise, CTA booking\n- About: credibility & experience\n- Services offered (3-5 paket)\n- Process: how consultation works\n- Case studies (3 kasus)\n- Client testimonials\n- About the consultant (detailed)\n- Investment/pricing\n- Booking form integration\n- FAQ'},
+  {id:'p104',title:'Landing Page Donasi',category:'Landing Page',desc:'Landing page untuk kampanye penggalangan dana.',tags:['donasi','fundraising','charity'],level:'Menengah',status:'active',prompt:'Buatkan landing page donasi untuk kampanye [NAMA KAMPANYE] oleh [NAMA ORGANISASI].\n\nSertakan:\n- Hero: emotional hook, urgency, donation CTA\n- Problem statement (data & fakta)\n- Solution: apa yang dilakukan organisasi\n- Impact: apa yang dicapai sejauh ini\n- How donation is used (transparansi)\n- Donation tiers (dengan apa yang didapat donatur)\n- Testimoni penerima manfaat\n- Partner/endorsement\n- Progress bar (target vs terkumpul)\n- Social sharing CTA'},
+
+  // COMPANY PROFILE (tambahan) (3)
+  {id:'p105',title:'Company Profile Konstruksi',category:'Company Profile',desc:'Company profile khusus untuk perusahaan konstruksi.',tags:['konstruksi','profil','perusahaan'],level:'Menengah',status:'active',prompt:'Buatkan company profile untuk perusahaan konstruksi [NAMA PERUSAHAAN].\n\nSertakan:\n- Sambutan direksi\n- Sejarah perusahaan\n- Visi, Misi, Nilai\n- Legalitas & sertifikasi\n- Bidang usaha (building, road, bridge, dll)\n- Proyek yang pernah dikerjakan (10 proyek)\n- Tim inti & keahlian\n- Peralatan & teknologi\n- HSE (Health Safety Environment)\n- Klien & partnership\n- Contact info'},
+  {id:'p106',title:'Company Profile Startup',category:'Company Profile',desc:'Company profile modern untuk startup teknologi.',tags:['startup','teknologi','profil'],level:'Menengah',status:'active',prompt:'Buatkan company profile untuk startup teknologi [NAMA STARTUP].\n\nSertakan:\n- Mission statement yang inspiring\n- Problem yang dipecahkan\n- Solution & product\n- Technology stack\n- Traction & metrics\n- Team (founders + key hires)\n- Investor & backers\n- Press & media coverage\n- Roadmap\n- Culture & values\n- Contact & careers\n\nTone: innovative, bold, trustworthy.'},
+  {id:'p107',title:'Company Profile Klinik',category:'Company Profile',desc:'Company profile untuk klinik atau fasilitas kesehatan.',tags:['klinik','kesehatan','medis'],level:'Menengah',status:'active',prompt:'Buatkan company profile untuk klinik [NAMA KLINIK].\n\nSertakan:\n- Sambutan dari ketua dokter/direktur\n- Sejarah klinik\n- Visi & misi\n- Pelayanan medis (poli spesialis)\n- Fasilitas & teknologi\n- Tim dokter (profil singkat)\n- Jam operasional\n- Alur pendaftaran pasien\n- Asuransi yang diterima\n- Testimoni pasien\n- Lokasi & kontak'},
+
+  // MARKETPLACE (tambahan) (3)
+  {id:'p108',title:'Produk Listing Marketplace',category:'Marketplace',desc:'Buat listing produk yang menarik di marketplace.',tags:['listing','produk','marketplace'],level:'Pemula',status:'active',prompt:'Buatkan produk listing untuk [NAMA PRODUK] di marketplace [NAMA MARKETPLACE].\n\nSertakan:\n- Judul produk (SEO optimized, maks 200 karakter)\n- 5 variasi judul untuk A/B test\n- Deskripsi produk (formatted, benefit-focused)\n- Bullet points (5-8 poin)\n- Keyword list (20 keyword)\n- Foto guideline (6 foto: cover, detail, ukuran, penggunaan, packaging, lifestyle)\n- Harga strategi\n- Variasi produk setup\n- SEO tags\n\nTarget: page 1 marketplace search.'},
+  {id:'p109',title:'Marketplace Seller Strategy',category:'Marketplace',desc:'Strategi menjadi top seller di marketplace.',tags:['seller','strategy','top'],level:'Menengah',status:'active',prompt:'Buatkan strategi menjadi top seller di [NAMA MARKETPLACE] untuk kategori [KATEGORI PRODUK].\n\nSertakan:\n- Store optimization (nama, banner, deskripsi)\n- Product listing optimization\n- Pricing strategy (competitor analysis)\n- Promo & campaign calendar\n- Ads strategy (internal ads)\n- Customer service excellence\n- Review management\n- Inventory management\n- Fulfillment optimization\n- Scaling strategy (menambah produk & quantity)'},
+  {id:'p110',title:'Shopee/Tokopedia SEO',category:'Marketplace',desc:'Optimasi SEO khusus untuk marketplace Indonesia.',tags:['seo','shopee','tokopedia'],level:'Menengah',status:'active',prompt:'Buatkan panduan SEO untuk [NAMA MARKETPLACE] khususnya untuk kategori [KATEGORI].\n\nSertakan:\n- Algoritma ranking marketplace\n- Keyword research untuk marketplace\n- Title optimization formula\n- Description optimization\n- Category & attribute optimization\n- Image SEO (nama file, alt text)\n- Review & rating impact\n- Sales velocity factor\n- Ads quality score\n- 10 tips specific ke platform\n- Tracking & iteration'},
+
+  // SEKOLAH (tambahan) (3)
+  {id:'p111',title:'Program Ekstrakurikuler',category:'Sekolah',desc:'Rencana program ekstrakurikuler yang komprehensif.',tags:['ekskul','program','siswa'],level:'Pemula',status:'active',prompt:'Buatkan program ekstrakurikuler [NAMA EKSKUL] untuk sekolah [NAMA SEKOLAH].\n\nSertakan:\n- Program tujuan & manfaat\n- Silabus 1 semester (16 pertemuan)\n- Setiap pertemuan: materi, aktivitas, evaluasi\n- Persyaratan peserta\n- Peralatan & sarana\n- Pembina requirements\n- Biaya estimasi\n- Event/competition plan\n- Assessment rubrik\n- Sertifikat & penghargaan'},
+  {id:'p112',title:'Surat Edaran Sekolah',category:'Sekolah',desc:'Template surat edaran profesional untuk berbagai keperluan.',tags:['surat','edaran','admin'],level:'Pemula',status:'active',prompt:'Buatkan template surat edaran sekolah untuk keperluan [KEPERLUAN: pendaftaran/kegiatan/info penting].\n\nSertakan 5 template:\n1. Surat pemberitahuan umum\n2. Surat undangan orang tua\n3. Surat pendaftaran murid baru\n4. Surat izin kegiatan\n5. Surat pernyataan orang tua\n\nSetiap template: kop surat, nomor surat, perihal, isi, penutup, tanda tangan.'},
+  {id:'p113',title:'Program Literasi Sekolah',category:'Sekolah',desc:'Program literasi yang menyenangkan dan efektif.',tags:['literasi','baca','program'],level:'Menengah',status:'active',prompt:'Buatkan program literasi sekolah untuk [JENJANG: SD/SMP/SMA] di [NAMA SEKOLAH].\n\nSertakan:\n- Program vision & goals\n- Gerakan Literasi Sekolah (GLS) adaptation\n- Daily reading routine\n- Monthly theme & activities\n- Book club structure\n- Writing program\n- Library revitalization\n- Parent involvement\n- Assessment & tracking\n- Budget plan\n- 12 bulan activity calendar'},
+
+  // PESANTREN (tambahan) (3)
+  {id:'p114',title:'Program Tahfidz Terstruktur',category:'Pesantren',desc:'Program hafalan Al-Quran yang terstruktur dan terukur.',tags:['tahfidz','quran','hafalan'],level:'Expert',status:'active',prompt:'Buatkan program tahfidz terstruktur untuk pesantren [NAMA PESANTREN].\n\nSertakan:\n- Level 1: Juz 30 (6 bulan)\n- Level 2: Juz 29-28 (6 bulan)\n- Level 3: Juz 1-5 (12 bulan)\n- Level 4: Juz 6-10 (12 bulan)\n\nSetiap level:\n- Target hafalan per hari/minggu/bulan\n- Metode (Talaqqi, Muraja\'ah, Tasmi\')\n- Evaluasi schedule\n- Motivasi system\n- Santri tracking sheet\n- Ustadz/ahli guideline'},
+  {id:'p115',title:'Kitab Kuning Curriculum',category:'Pesantren',desc:'Kurikulum kitab kuning yang terstruktur dari dasar hingga lanjutan.',tags:['kitab kuning','kurikulum','klasik'],level:'Expert',status:'active',prompt:'Buatkan kurikulum kitab kuning terstruktur untuk pesantren [NAMA PESANTREN].\n\nSertakan:\n- Level Ijtima\'i (bahasa): Nahwu, Shorof, Balaghah\n- Level Fiqh: Fiqh Ibadah, Muamalah, Munakahat\n- Level Ushul: Ushul Fiqh, Ushul Aqidah\n- Level Tafsir & Hadits\n\nSetiap mata pelajaran:\n- Kitab yang digunakan (progressive)\n- Durasi per kitab\n- Metode pengajaran\n- Evaluasi\n- Output yang diharapkan'},
+  {id:'p116',title:'Pesantren Modern Marketing',category:'Pesantren',desc:'Strategi pemasaran modern untuk pesantren tanpa mengurangi esensi.',tags:['marketing','pesantren','modern'],level:'Menengah',status:'active',prompt:'Buatkan strategi marketing modern untuk pesantren [NAMA PESANTREN] yang tetap menjaga adab dan esensi pesantren.\n\nSertakan:\n- Branding yang autentik (khlas, ilmiah, modern)\n- Digital presence (website, social media)\n- Content strategy (kajian, daily life, achievement)\n- Parent communication strategy\n- Open house event plan\n- Alumni ambassador program\n- Partnership with schools\n- Community engagement\n- Budget-friendly tactics\n- Measurement & KPI'},
+
+  // PROPERTI (tambahan) (3)
+  {id:'p117',title:'Listing Properti Menarik',category:'Properti',desc:'Buat deskripsi listing properti yang menjual.',tags:['listing','deskripsi','jual'],level:'Pemula',status:'active',prompt:'Buatkan deskripsi listing properti untuk [TIPE: rumah/apartemen/tanah] di [LOKASI].\n\nSertakan:\n- Headline yang menarik (5 variasi)\n- Deskripsi utama (emotional + factual)\n- Spesifikasi teknis lengkap\n- Highlight fitur unggulan (5 poin)\n- Keunggulan lokasi\n- Nearby facilities\n- Investment potential analysis\n- Call to action\n\nAdaptasi untuk: OLX, Rumah123, Instagram, WhatsApp broadcast.'},
+  {id:'p118',title:'Properti Investment Analysis',category:'Properti',desc:'Analisis investasi properti yang detail dan realistis.',tags:['investasi','analisis','roi'],level:'Expert',status:'active',prompt:'Buatkan analisis investasi properti untuk [TIPE PROPERTI] di [LOKASI] dengan harga [HARGA].\n\nSertakan:\n- Market analysis lokasi\n- Comparable sales analysis\n- Cash flow analysis (rental yield)\n- Capital gain projection (5 tahun)\n- Total return calculation\n- Financing options & impact\n- Tax implications\n- Risk factors\n- Entry & exit strategy\n- Go/No-Go recommendation with scoring'},
+  {id:'p119',title:'KPR Guide Lengkap',category:'Properti',desc:'Panduan lengkap mengajukan KPR dari awal hingga akad.',tags:['kpr','pinjaman','rumah'],level:'Menengah',status:'active',prompt:'Buatkan panduan lengkap KPR untuk pembelian [TIPE PROPERTI] dengan harga [HARGA].\n\nSertakan:\n- KPR eligibility check\n- Bank comparison (5 bank: rate, tenor, proses)\n- DP calculation & saving plan\n- Dokumen requirements checklist\n- Application process step-by-step\n- BI checking tips\n- Appraisal process\n- Akad preparation\n- Post-akad obligations\n- Tips negosiasi rate\n- Common rejection reasons & solutions'},
+
+  // EKSPOR IMPOR (tambahan) (3)
+  {id:'p120',title:'Ekspor Starter Guide',category:'Ekspor Impor',desc:'Panduan memulai ekspor untuk UMKM dari nol.',tags:['ekspor','umkm','starter'],level:'Menengah',status:'active',prompt:'Buatkan panduan memulai ekspor untuk UMKM [NAMA USAHA] yang memproduksi [PRODUK].\n\nSertakan:\n- Ekspor readiness assessment\n- Market selection (3 target negara)\n- Product adaptation for export\n- Legal requirements & documentation\n- Pricing for export (FOB, CIF, dll)\n- Finding buyers (online & offline)\n- Shipping & logistics basics\n- Payment methods (L/C, TT, dll)\n- Export documentation checklist\n- Common mistakes & how to avoid'},
+  {id:'p121',title:'Import Calculation Sheet',category:'Ekspor Impor',desc:'Kalkulasi biaya impor yang detail dan akurat.',tags:['impor','biaya','kalkulasi'],level:'Expert',status:'active',prompt:'Buatkan kalkulasi biaya impor untuk produk [NAMA PRODUK] dari [NEGARA ASAL] dengan nilai [NILAI CIF].\n\nSertakan:\n- HS Code determination guide\n- BM (Bea Masuk) calculation\n- PPh Pasal 22 calculation\n- PPN calculation\n- PPnBM (jika applicable)\n- Biaya tambahan: trucking, stuffing, BMTP, dll\n- Total landed cost\n- Harga jual per unit suggestion\n- Margin analysis\n- Sensitivity table (jika nilai berubah ±10%, ±20%)'},
+  {id:'p122',title:'LC (Letter of Credit) Guide',category:'Ekspor Impor',desc:'Panduan lengkap tentang Letter of Credit untuk transaksi internasional.',tags:['lc','letter of credit','pembayaran'],level:'Expert',status:'active',prompt:'Buatkan panduan lengkap Letter of Credit untuk transaksi ekspor/impor.\n\nSertakan:\n- Apa itu LC & jenis-jenisnya\n- Flow proses LC (step-by-step)\n- Dokumen yang diperlukan\n- Clause-clause penting\n- Discrepancy common findings\n- UCP 600 key articles\n- Tips untuk exporter\n- Tips untuk importer\n- Alternatif pembayaran internasional\n- Sample LC text analysis\n- Risk mitigation strategies'},
+
+  // TAMBAHAN LAINNYA (8)
+  {id:'p123',title:'Personal Branding Strategy',category:'Marketing',desc:'Bangun personal brand yang kuat dan konsisten.',tags:['personal branding','brand','influencer'],level:'Menengah',status:'active',prompt:'Buatkan personal branding strategy untuk [NAMA/PROFESI] yang ingin dikenal sebagai [POSITIONING].\n\nSertakan:\n- Brand archetype identification\n- Personal brand statement\n- Content pillars (4 tema)\n- Platform strategy per social media\n- Content format mix\n- Posting frequency\n- Voice & tone guide\n- Networking strategy\n- Thought leadership plan\n- 90-day action plan\n- Measurement metrics'},
+  {id:'p124',title:'Podcast Launch Plan',category:'Marketing',desc:'Rencana peluncuran podcast dari konsep hingga episode pertama.',tags:['podcast','audio','launch'],level:'Menengah',status:'active',prompt:'Buatkan podcast launch plan untuk podcast [NAMA PODCAST] tentang [TOPIK].\n\nSertakan:\n- Podcast concept & format\n- Target audience persona\n- Equipment & software (budget & premium)\n- Cover art & branding\n- First 5 episode topics\n- Script template\n- Recording workflow\n- Editing checklist\n- Distribution platforms\n- Launch week strategy\n- Growth strategy (first 90 days)'},
+  {id:'p125',title:'Proposal Sponsorship Event',category:'Bisnis',desc:'Proposal sponsorship yang meyakinkan untuk event.',tags:['sponsorship','event','proposal'],level:'Menengah',status:'active',prompt:'Buatkan proposal sponsorship untuk event [NAMA EVENT] yang akan diadakan pada [TANGGAL] di [LOKASI].\n\nSertakan:\n- Executive summary\n- Event overview (concept, date, venue, expected attendees)\n- Target audience demographics\n- Sponsorship packages (3-4 tier)\n- Benefits per package\n- Past event data (jika ada)\n- Marketing plan\n- Brand exposure metrics\n- Term & conditions\n- Contact & next steps'},
+  {id:'p126',title:'Newsletter Strategy',category:'Marketing',desc:'Strategi newsletter yang meningkatkan open rate dan engagement.',tags:['newsletter','email','engagement'],level:'Menengah',status:'active',prompt:'Buatkan newsletter strategy untuk [NAMA BRAND] di niche [NICHE].\n\nSertakan:\n- Newsletter concept & positioning\n- Naming & branding\n- Content mix per edition\n- Subject line formulas (10 formula)\n- Sending frequency\n- Segmentation strategy\n- Growth tactics\n- Monetization options\n- Analytics & optimization\n- 12 edisi content plan'},
+  {id:'p127',title:'AI Prompt untuk Daily Standup',category:'AI Automation',desc:'Prompt untuk memaksimalkan AI dalam daily standup meeting.',tags:['standup','daily','meeting'],level:'Pemula',status:'active',prompt:'Buatkan set prompt untuk mengoptimalkan daily standup menggunakan AI.\n\nSertakan prompt untuk:\n1. Meringkas progress kemarin\n2. Merencanakan task hari ini\n3. Mengidentifikasi blocker\n4. Menganalisis pattern blocker\n5. Weekly standup summary\n6. Action item tracker\n7. Team velocity analysis\n\nSetiap prompt: siap pakai, tinggal isi variabel.'},
+  {id:'p128',title:'Automated Report Generator',category:'AI Automation',desc:'Prompt untuk menghasilkan laporan otomatis menggunakan AI.',tags:['report','otomatis','laporan'],level:'Menengah',status:'active',prompt:'Buatkan set prompt untuk automated report generation.\n\nSertakan prompt template untuk:\n1. Daily sales report\n2. Weekly marketing report\n3. Monthly performance report\n4. Quarterly business review\n5. Customer support report\n6. Social media analytics report\n7. Financial summary report\n\nSetiap prompt: struktur input data, output format, variable placeholders.'},
+  {id:'p129',title:'Press Release Template',category:'Bisnis',desc:'Template press release profesional untuk berbagai keperluan.',tags:['press release','media','publikasi'],level:'Pemula',status:'active',prompt:'Buatkan 5 press release template untuk berbagai keperluan:\n\n1. Product Launch\n2. Partnership Announcement\n3. Funding/Investment\n4. Event Announcement\n5. Company Milestone\n\nSetiap template:\n- FOR IMMEDIATE RELEASE header\n- Headline (3 variasi)\n- Dateline\n- Body paragraph structure\n- Boilerplate\n- Media contact\n- Distribution tips'},
+  {id:'p130',title:'Hackathon Project Plan',category:'Coding',desc:'Rencana proyek untuk hackathon 24-48 jam.',tags:['hackathon','project','rapid'],level:'Expert',status:'active',prompt:'Buatkan hackathon project plan untuk membuat [JENIS APLIKASI] dalam [DURASI] jam.\n\nSertakan:\n- Idea validation (30 min)\n- Tech stack decision\n- Architecture sketch\n- Task breakdown\n- Time boxing per feature\n- MVP feature priority\n- Division of labor (team of 4)\n- Demo preparation plan\n- Pitch script (3 menit)\n- Risk mitigation (what if something breaks)\n- Checklist sebelum submit'}
+];
+
+/* ======================================
+   STATE MANAGEMENT
+====================================== */
+const State = {
+  currentPage: 'home',
+  currentPromptPage: 1,
+  filters: { search: '', category: '', level: '', chip: '' },
+  favorites: JSON.parse(localStorage.getItem('pv_favorites') || '[]'),
+  history: JSON.parse(localStorage.getItem('pv_history') || '[]'),
+  stats: JSON.parse(localStorage.getItem('pv_stats') || '{"views":0,"copies":0,"favorites":0}'),
+  adminSession: null,
+  adminAttempts: 0,
+  adminLockoutUntil: 0,
+  adminCurrentSection: 'stats',
+  observer: null,
+
+  saveFavorites() { localStorage.setItem('pv_favorites', JSON.stringify(this.favorites)); },
+  saveHistory() { localStorage.setItem('pv_history', JSON.stringify(this.history)); },
+  saveStats() { localStorage.setItem('pv_stats', JSON.stringify(this.stats)); }
+};
+
+/* ======================================
+   TOAST NOTIFICATION
+====================================== */
+function showToast(message, type = 'info', duration = 3000) {
+  const container = document.getElementById('toastContainer');
+  const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i><span>${Utils.escapeHtml(message)}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.classList.add('toast-exit'); setTimeout(() => toast.remove(), 300); }, duration);
+}
+
+/* ======================================
+   NAVIGATION MODULE
+====================================== */
+const Nav = {
+  init() {
+    document.addEventListener('click', (e) => {
+      const pageBtn = e.target.closest('[data-page]');
+      if (pageBtn) { e.preventDefault(); Nav.goTo(pageBtn.dataset.page); }
+    });
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+  },
+  goTo(page) {
+    State.currentPage = page;
+    document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + page);
+    if (target) target.classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('active', l.dataset.page === page));
+    document.getElementById('mobileMenu').classList.remove('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (page === 'prompts') Prompts.render();
+    if (page === 'favorites') Favorites.render();
+    if (page === 'history') History.render();
+    if (page === 'knowledge') Knowledge.render();
+    document.getElementById('siteFooter').style.display = (page === 'home') ? '' : '';
+  }
+};
+
+/* ======================================
+   PROMPT RENDERING MODULE
+====================================== */
+const Prompts = {
+  _filteredCache: null,
+
+  async getFiltered() {
+    if (this._filteredCache && !this._dirty) return this._filteredCache;
+    let prompts = await DB.getAll(CONFIG.STORES.PROMPTS);
+    const f = State.filters;
+    if (f.search) {
+      const q = f.search.toLowerCase();
+      prompts = prompts.filter(p => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || (p.tags && p.tags.some(t => t.toLowerCase().includes(q))));
+    }
+    if (f.category) prompts = prompts.filter(p => p.category === f.category);
+    if (f.level) prompts = prompts.filter(p => p.level === f.level);
+    if (f.chip) prompts = prompts.filter(p => p.category === f.chip);
+    prompts = prompts.filter(p => p.status === 'active');
+    this._filteredCache = prompts;
+    this._dirty = false;
+    return prompts;
+  },
+
+  invalidate() { this._dirty = true; },
+
+  async render() {
+    await Prompts.populateCategories();
+    Prompts.renderChips();
+    const prompts = await Prompts.getFiltered();
+    const grid = document.getElementById('promptGrid');
+    const noRes = document.getElementById('noResults');
+    const countEl = document.getElementById('filterResultsCount');
+    countEl.textContent = `Menampilkan ${prompts.length} prompt`;
+    if (prompts.length === 0) { grid.innerHTML = ''; noRes.style.display = ''; return; }
+    noRes.style.display = 'none';
+    grid.innerHTML = prompts.map(p => Prompts.cardHTML(p)).join('');
+    Prompts.observeCards();
+  },
+
+  cardHTML(p) {
+    const isFav = State.favorites.includes(p.id);
+    const levelClass = p.level === 'Pemula' ? 'level-pemula' : p.level === 'Menengah' ? 'level-menengah' : 'level-expert';
+    return `<div class="prompt-card" data-id="${p.id}">
+      <div class="card-header">
+        <span class="card-category">${Utils.escapeHtml(p.category)}</span>
+        <span class="card-level ${levelClass}">${Utils.escapeHtml(p.level)}</span>
+      </div>
+      <h3 class="card-title">${Utils.escapeHtml(p.title)}</h3>
+      <p class="card-desc">${Utils.escapeHtml(p.desc)}</p>
+      <div class="card-tags">${(p.tags||[]).map(t => `<span class="card-tag">#${Utils.escapeHtml(t)}</span>`).join('')}</div>
+      <div class="card-actions">
+        <button class="btn btn-secondary btn-sm" onclick="Prompts.copy('${p.id}')"><i class="fas fa-copy"></i> Salin</button>
+        <button class="btn-icon ${isFav?'favorited':''}" onclick="Prompts.toggleFav('${p.id}')" title="Favorit"><i class="fas fa-star"></i></button>
+        <button class="btn-icon" onclick="Prompts.showDetail('${p.id}')" title="Detail"><i class="fas fa-expand"></i></button>
+      </div>
+    </div>`;
+  },
+
+  observeCards() {
+    if (State.observer) State.observer.disconnect();
+    State.observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 50);
+          State.observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.prompt-card').forEach(c => State.observer.observe(c));
+  },
+
+  async populateCategories() {
+    const cats = await DB.getAll(CONFIG.STORES.CATEGORIES);
+    const sel = document.getElementById('filterCategory');
+    const current = sel.value;
+    sel.innerHTML = '<option value="">Semua Kategori</option>' + cats.map(c => `<option value="${Utils.escapeHtml(c.name)}" ${c.name===current?'selected':''}>${Utils.escapeHtml(c.name)}</option>`).join('');
+  },
+
+  renderChips() {
+    const cats = ['Bisnis','Marketing','Website','Coding','Pendidikan','Produktivitas','Desain','AI Automation','Keuangan','Trading','UMKM','YouTube','Ebook','Landing Page','Company Profile','Marketplace','Sekolah','Pesantren','Properti','Ekspor Impor'];
+    const chips = document.getElementById('filterChips');
+    chips.innerHTML = cats.map(c => `<button class="filter-chip ${State.filters.chip===c?'active':''}" data-chip="${c}">${c}</button>`).join('');
+  },
+
+  async copy(id) {
+    const p = await DB.get(CONFIG.STORES.PROMPTS, id);
+    if (!p) return;
+    try { await navigator.clipboard.writeText(p.prompt); } catch { Utils.fallbackCopy(p.prompt); }
+    State.stats.copies++;
+    State.saveStats();
+    History.add(id, 'copy');
+    showToast('Prompt berhasil disalin!', 'success');
+  },
+
+  async toggleFav(id) {
+    const idx = State.favorites.indexOf(id);
+    if (idx >= 0) { State.favorites.splice(idx, 1); showToast('Dihapus dari favorit', 'info'); }
+    else { State.favorites.push(id); State.stats.favorites++; State.saveStats(); showToast('Ditambahkan ke favorit', 'success'); }
+    State.saveFavorites();
+    UI.updateFavBadge();
+    if (State.currentPage === 'prompts') Prompts.render();
+    if (State.currentPage === 'favorites') Favorites.render();
+  },
+
+  async showDetail(id) {
+    const p = await DB.get(CONFIG.STORES.PROMPTS, id);
+    if (!p) return;
+    State.stats.views++;
+    State.saveStats();
+    History.add(id, 'view');
+    const isFav = State.favorites.includes(p.id);
+    const levelClass = p.level === 'Pemula' ? 'level-pemula' : p.level === 'Menengah' ? 'level-menengah' : 'level-expert';
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalMeta').innerHTML = `<span class="card-category">${Utils.escapeHtml(p.category)}</span><span class="card-level ${levelClass}">${Utils.escapeHtml(p.level)}</span>${(p.tags||[]).map(t=>`<span class="card-tag">#${Utils.escapeHtml(t)}</span>`).join('')}`;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalPrompt').textContent = p.prompt;
+    document.getElementById('modalFav').innerHTML = `<i class="fas fa-star"></i> ${isFav ? 'Hapus Favorit' : 'Favorit'}`;
+    document.getElementById('modalFav').onclick = () => { Prompts.toggleFav(id); Prompts.showDetail(id); };
+    document.getElementById('modalCopy').onclick = () => Prompts.copy(id);
+    document.getElementById('modalPrint').onclick = () => window.print();
+    document.getElementById('detailModal').classList.add('open');
+  },
+
+  initFilters() {
+    const searchEl = document.getElementById('filterSearch');
+    const heroSearchEl = document.getElementById('heroSearch');
+    const catEl = document.getElementById('filterCategory');
+    const levelEl = document.getElementById('filterLevel');
+    const debounced = Utils.debounce(() => { Prompts.invalidate(); Prompts.render(); });
+    searchEl.addEventListener('input', () => { State.filters.search = searchEl.value; debounced(); });
+    heroSearchEl.addEventListener('input', () => { State.filters.search = heroSearchEl.value; Nav.goTo('prompts'); searchEl.value = heroSearchEl.value; debounced(); });
+    catEl.addEventListener('change', () => { State.filters.category = catEl.value; Prompts.invalidate(); Prompts.render(); });
+    levelEl.addEventListener('change', () => { State.filters.level = levelEl.value; Prompts.invalidate(); Prompts.render(); });
+    document.getElementById('filterChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('.filter-chip');
+      if (!chip) return;
+      State.filters.chip = State.filters.chip === chip.dataset.chip ? '' : chip.dataset.chip;
+      Prompts.invalidate(); Prompts.render();
+    });
+    document.getElementById('modalClose').addEventListener('click', () => document.getElementById('detailModal').classList.remove('open'));
+    document.getElementById('detailModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
+  }
+};
+
+/* ======================================
+   FAVORITES MODULE
+====================================== */
+const Favorites = {
+  async render() {
+    const grid = document.getElementById('favGrid');
+    const empty = document.getElementById('noFavorites');
+    if (State.favorites.length === 0) { grid.innerHTML = ''; empty.style.display = ''; return; }
+    empty.style.display = 'none';
+    const all = await DB.getAll(CONFIG.STORES.PROMPTS);
+    const favs = all.filter(p => State.favorites.includes(p.id));
+    grid.innerHTML = favs.map(p => Prompts.cardHTML(p)).join('');
+    Prompts.observeCards();
+  }
+};
+
+/* ======================================
+   HISTORY MODULE
+====================================== */
+const History = {
+  add(promptId, type) {
+    State.history.unshift({ id: Utils.generateId(), promptId, type, timestamp: Date.now() });
+    if (State.history.length > 200) State.history = State.history.slice(0, 200);
+    State.saveHistory();
+  },
+  async render(containerId = 'historyList') {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    if (State.history.length === 0) { container.innerHTML = '<div class="empty-state"><i class="fas fa-clock-rotate-left"></i><h3>Belum Ada Riwayat</h3><p>Riwayat akan muncul saat Anda membuka atau menyalin prompt</p></div>'; return; }
+    const all = await DB.getAll(CONFIG.STORES.PROMPTS);
+    const items = State.history.slice(0, 50);
+    container.innerHTML = items.map(h => {
+      const p = all.find(x => x.id === h.promptId);
+      if (!p) return '';
+      return `<div class="history-item" style="cursor:pointer" onclick="Prompts.showDetail('${p.id}')">
+        <div class="history-icon ${h.type}"><i class="fas ${h.type==='view'?'fa-eye':'fa-copy'}"></i></div>
+        <div class="history-info"><div class="history-title">${Utils.escapeHtml(p.title)}</div><div class="history-time">${Utils.formatTime(h.timestamp)} &middot; ${h.type==='view'?'Dibuka':'Disalin'}</div></div>
+      </div>`;
+    }).join('');
+  },
+  clear() { State.history = []; State.saveHistory(); History.render('historyList'); History.render('historyList2'); showToast('Riwayat dihapus', 'info'); }
+};
+
+/* ======================================
+   KNOWLEDGE CENTER MODULE
+====================================== */
+const Knowledge = {
+  async render() {
+    const articles = await DB.getAll(CONFIG.STORES.ARTICLES);
+    const grid = document.getElementById('articleGrid');
+    grid.innerHTML = articles.map(a => `<div class="article-card" onclick="Knowledge.showDetail('${a.id}')">
+      <div class="article-card-icon"><i class="fas ${a.icon || 'fa-book'}"></i></div>
+      <h3 class="article-card-title">${Utils.escapeHtml(a.title)}</h3>
+      <p class="article-card-desc">${Utils.escapeHtml(a.desc)}</p>
+    </div>`).join('');
+  },
+  async showDetail(id) {
+    const a = await DB.get(CONFIG.STORES.ARTICLES, id);
+    if (!a) return;
+    document.getElementById('articleModalTitle').textContent = a.title;
+    document.getElementById('articleModalContent').innerHTML = a.content.replace(/## (.+)/g, '<h3 style="font-family:var(--font-heading);font-weight:700;color:var(--text-primary);margin:24px 0 12px">$1</h3>').replace(/### (.+)/g, '<h4 style="font-weight:700;color:var(--text-primary);margin:16px 0 8px">$1</h4>').replace(/- \*\*(.+?)\*\*:?\s*(.+)/g, '<div style="margin:4px 0;padding-left:16px;border-left:2px solid var(--accent-cyan)"><strong style="color:var(--accent-cyan)">$1</strong>: $2</div>').replace(/- (.+)/g, '<div style="padding-left:16px;margin:2px 0">• $1</div>').replace(/(\d+)\. (.+)/g, '<div style="padding-left:16px;margin:2px 0">$1. $2</div>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n\n/g, '<br><br>');
+    document.getElementById('articleModal').classList.add('open');
+  },
+  init() {
+    document.getElementById('articleModalClose').addEventListener('click', () => document.getElementById('articleModal').classList.remove('open'));
+    document.getElementById('articleModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
+  }
+};
+
+/* ======================================
+   PROMPT BUILDER MODULE
+====================================== */
+const Builder = {
+  init() {
+    document.getElementById('builderGenerate').addEventListener('click', Builder.generate);
+    document.getElementById('builderCopy').addEventListener('click', () => {
+      const text = document.getElementById('builderOutput').textContent;
+      if (!text || text.includes('Isi form')) return;
+      try { navigator.clipboard.writeText(text); } catch { Utils.fallbackCopy(text); }
+      showToast('Prompt berhasil disalin!', 'success');
+    });
+    document.getElementById('builderSave').addEventListener('click', () => {
+      const text = document.getElementById('builderOutput').textContent;
+      if (!text || text.includes('Isi form')) return;
+      const goal = document.getElementById('builderGoal').value || 'Custom Prompt';
+      const prompt = { id: Utils.generateId(), title: `Builder: ${goal.substring(0, 50)}`, category: 'AI Automation', desc: `Prompt yang dihasilkan oleh builder untuk: ${goal}`, tags: ['builder', 'generated'], level: 'Menengah', status: 'active', prompt: text };
+      DB.put(CONFIG.STORES.PROMPTS, prompt);
+      showToast('Prompt disimpan ke koleksi!', 'success');
+    });
+  },
+  generate() {
+    const goal = document.getElementById('builderGoal').value;
+    const industry = document.getElementById('builderIndustry').value;
+    const audience = document.getElementById('builderAudience').value;
+    const format = document.getElementById('builderFormat').value;
+    const tone = document.getElementById('builderTone').value;
+    if (!goal) { showToast('Isi tujuan prompt terlebih dahulu', 'error'); return; }
+    let prompt = `Bertindak sebagai ahli profesional di bidang ${industry || 'yang relevan'}.\n\n`;
+    prompt += `TUJUAN:\n${goal}\n\n`;
+    if (industry) prompt += `INDUSTRI/KONTEKS:\n${industry}\n\n`;
+    if (audience) prompt += `TARGET AUDIENS:\n${audience}\n\n`;
+    prompt += `FORMAT OUTPUT:\n${format}\n\n`;
+    prompt += `TONE & GAYA:\n${tone}\n\n`;
+    prompt += `INSTRUKSI TAMBAHAN:\n- Berikan output yang ${format.toLowerCase()}\n- Gunakan bahasa Indonesia yang ${tone.toLowerCase()}\n- Sertakan contoh konkret jika memungkinkan\n- Pastikan output bersifat actionable dan langsung bisa diterapkan\n- Tambahkan tips atau rekomendasi di akhir`;
+    document.getElementById('builderOutput').textContent = prompt;
+  }
+};
+
+/* ======================================
+   TOOLS: EXPORT IMPORT MODULE
+====================================== */
+const Tools = {
+  async exportJSON() {
+    const data = { prompts: await DB.getAll(CONFIG.STORES.PROMPTS), categories: await DB.getAll(CONFIG.STORES.CATEGORIES), articles: await DB.getAll(CONFIG.STORES.ARTICLES), stats: State.stats, exportedAt: new Date().toISOString(), version: CONFIG.VERSION };
+    Utils.downloadFile(JSON.stringify(data, null, 2), 'promptvault-backup.json', 'application/json');
+    showToast('Export JSON berhasil!', 'success');
+  },
+  async exportTXT() {
+    const prompts = await DB.getAll(CONFIG.STORES.PROMPTS);
+    const text = prompts.filter(p => p.status === 'active').map(p => `=== ${p.title} ===\nKategori: ${p.category}\nLevel: ${p.level}\nTags: ${(p.tags||[]).join(', ')}\nDeskripsi: ${p.desc}\n\nPROMPT:\n${p.prompt}\n\n${'='.repeat(50)}\n`).join('\n');
+    Utils.downloadFile(text, 'promptvault-prompts.txt', 'text/plain');
+    showToast('Export TXT berhasil!', 'success');
+  },
+  async exportCSV() {
+    const prompts = await DB.getAll(CONFIG.STORES.PROMPTS);
+    let csv = 'Judul,Kategori,Level,Tags,Deskripsi,Prompt\n';
+    prompts.filter(p => p.status === 'active').forEach(p => {
+      csv += `"${p.title.replace(/"/g,'""')}","${p.category}","${p.level}","${(p.tags||[]).join('; ')}","${p.desc.replace(/"/g,'""')}","${p.prompt.replace(/"/g,'""')}"\n`;
+    });
+    Utils.downloadFile(csv, 'promptvault-prompts.csv', 'text/csv');
+    showToast('Export CSV berhasil!', 'success');
+  },
+  async importFile(file) {
+    const ext = file.name.split('.').pop().toLowerCase();
+    const text = await file.text();
+    try {
+      if (ext === 'json') {
+        const data = JSON.parse(text);
+        if (data.prompts) { for (const p of data.prompts) { if (!p.id) p.id = Utils.generateId(); await DB.put(CONFIG.STORES.PROMPTS, p); } }
+        if (data.categories) { for (const c of data.categories) { if (!c.id) c.id = Utils.generateId(); await DB.put(CONFIG.STORES.CATEGORIES, c); } }
+        if (data.articles) { for (const a of data.articles) { if (!a.id) a.id = Utils.generateId(); await DB.put(CONFIG.STORES.ARTICLES, a); } }
+        showToast(`Import berhasil! (${(data.prompts||[]).length} prompt, ${(data.categories||[]).length} kategori, ${(data.articles||[]).length} artikel)`, 'success');
+      } else if (ext === 'txt') {
+        const blocks = text.split('='.repeat(50)).filter(b => b.trim());
+        let count = 0;
+        for (const block of blocks) {
+          const lines = block.trim().split('\n');
+          const titleMatch = lines[0]?.match(/===\s*(.+?)\s*===/);
+          if (!titleMatch) continue;
+          const title = titleMatch[1];
+          let category = 'Lainnya', level = 'Menengah', desc = '', prompt = '', tags = [];
+          for (const line of lines.slice(1)) {
+            if (line.startsWith('Kategori:')) category = line.replace('Kategori:', '').trim();
+            else if (line.startsWith('Level:')) level = line.replace('Level:', '').trim();
+            else if (line.startsWith('Tags:')) tags = line.replace('Tags:', '').trim().split(',').map(t=>t.trim());
+            else if (line.startsWith('Deskripsi:')) desc = line.replace('Deskripsi:', '').trim();
+            else if (line.startsWith('PROMPT:')) prompt = '';
+            else if (prompt !== null) prompt += line + '\n';
+          }
+          if (title && prompt.trim()) {
+            await DB.put(CONFIG.STORES.PROMPTS, { id: Utils.generateId(), title, category, level, desc, tags, status: 'active', prompt: prompt.trim() });
+            count++;
+          }
+        }
+        showToast(`Import ${count} prompt dari TXT berhasil!`, 'success');
+      } else { showToast('Format file tidak didukung', 'error'); return; }
+      Prompts.invalidate();
+    } catch (e) { showToast('Gagal import: ' + e.message, 'error'); }
+  },
+  init() {
+    document.querySelectorAll('[data-export]').forEach(el => {
+      el.addEventListener('click', () => {
+        const type = el.dataset.export;
+        if (type === 'json') Tools.exportJSON();
+        else if (type === 'txt') Tools.exportTXT();
+        else if (type === 'csv') Tools.exportCSV();
+      });
+    });
+    document.getElementById('importBtn').addEventListener('click', () => {
+      const file = document.getElementById('importFile').files[0];
+      if (!file) { showToast('Pilih file terlebih dahulu', 'error'); return; }
+      Tools.importFile(file);
+    });
+    document.getElementById('clearHistory').addEventListener('click', History.clear);
+    document.getElementById('clearHistory2').addEventListener('click', History.clear);
+    // Tabs
+    document.getElementById('toolsTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('#toolsTabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#page-tools .tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'history') History.render('historyList');
+    });
+  }
+};
+
+/* ======================================
+   UI MODULE
+====================================== */
+const UI = {
+  updateFavBadge() {
+    const badge = document.getElementById('favBadge');
+    if (State.favorites.length > 0) { badge.style.display = ''; badge.textContent = State.favorites.length; }
+    else badge.style.display = 'none';
+  },
+  async updateHomeStats() {
+    const pc = await DB.count(CONFIG.STORES.PROMPTS);
+    const cc = await DB.count(CONFIG.STORES.CATEGORIES);
+    const ac = await DB.count(CONFIG.STORES.ARTICLES);
+    UI.animateCounter('statPrompts', pc);
+    UI.animateCounter('statCategories', cc);
+    UI.animateCounter('statArticles', ac);
+  },
+  animateCounter(id, target) {
+    const el = document.getElementById(id);
+    let current = 0; const step = Math.max(1, Math.ceil(target / 40));
+    const timer = setInterval(() => { current += step; if (current >= target) { current = target; clearInterval(timer); } el.textContent = current + '+'; }, 30);
+  },
+  initTabs() {
+    document.querySelectorAll('.tabs').forEach(tabGroup => {
+      if (tabGroup.id === 'toolsTabs') return;
+      tabGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        tabGroup.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const parent = tabGroup.parentElement;
+        parent.querySelectorAll(':scope > .tab-panel').forEach(p => p.classList.remove('active'));
+        parent.querySelector('#tab-' + btn.dataset.tab)?.classList.add('active');
+      });
+    });
+  }
+};
+
+/* ======================================
+   ADMIN MODULE
+====================================== */
+const Admin = {
+  sessionTimer: null,
+
+  initSecretTrigger() {
+    const logo = document.getElementById('navLogo');
+    let clicks = [], lastClick = 0;
+    logo.addEventListener('click', () => {
+      const now = Date.now();
+      if (now - lastClick > 3000) clicks = [];
+      lastClick = now;
+      clicks.push(now);
+      if (clicks.length >= 5 && now - clicks[0] <= 3000) {
+        clicks = [];
+        if (now < State.adminLockoutUntil) { showToast('Login terkunci, coba lagi nanti', 'error'); return; }
+        document.getElementById('adminLoginOverlay').classList.add('open');
+        document.getElementById('adminUser').value = '';
+        document.getElementById('adminPass').value = '';
+        document.getElementById('loginError').textContent = '';
+        document.getElementById('loginLockout').style.display = 'none';
+        setTimeout(() => document.getElementById('adminUser').focus(), 100);
+      }
+    });
+  },
+
+  initLogin() {
+    const doLogin = () => {
+      if (Date.now() < State.adminLockoutUntil) return;
+      const user = document.getElementById('adminUser').value;
+      const pass = document.getElementById('adminPass').value;
+      if (user === CONFIG.ADMIN.USERNAME && pass === CONFIG.ADMIN.PASSWORD) {
+        State.adminAttempts = 0;
+        State.adminSession = { loginAt: Date.now(), username: user };
+        document.getElementById('adminLoginOverlay').classList.remove('open');
+        Admin.openPanel();
+        showToast('Login berhasil! Selamat datang, Admin.', 'success');
+      } else {
+        State.adminAttempts++;
+        const remaining = CONFIG.ADMIN.MAX_ATTEMPTS - State.adminAttempts;
+        if (remaining <= 0) {
+          State.adminLockoutUntil = Date.now() + CONFIG.ADMIN.LOCKOUT_DURATION;
+          document.getElementById('loginError').textContent = '';
+          const lockEl = document.getElementById('loginLockout');
+          lockEl.style.display = '';
+          const updateLock = () => {
+            const sec = Math.ceil((State.adminLockoutUntil - Date.now()) / 1000);
+            if (sec <= 0) { lockEl.style.display = 'none'; State.adminAttempts = 0; return; }
+            lockEl.textContent = `Terkunci. Coba lagi dalam ${sec} detik`;
+            setTimeout(updateLock, 1000);
+          };
+          updateLock();
+        } else {
+          document.getElementById('loginError').textContent = `Akses Ditolak. ${remaining} percobaan tersisa.`;
+        }
+      }
+    };
+    document.getElementById('adminLoginBtn').addEventListener('click', doLogin);
+    document.getElementById('adminPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+    document.getElementById('adminLoginCancel').addEventListener('click', () => document.getElementById('adminLoginOverlay').classList.remove('open'));
+    document.getElementById('adminLoginOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
+  },
+
+  openPanel() {
+    document.getElementById('adminPanel').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    Admin.startSessionTimer();
+    Admin.renderSection('stats');
+  },
+
+  closePanel() {
+    document.getElementById('adminPanel').classList.remove('open');
+    document.body.style.overflow = '';
+    State.adminSession = null;
+    if (Admin.sessionTimer) clearInterval(Admin.sessionTimer);
+  },
+
+  startSessionTimer() {
+    if (Admin.sessionTimer) clearInterval(Admin.sessionTimer);
+    Admin.sessionTimer = setInterval(() => {
+      if (!State.adminSession) return;
+      const elapsed = Date.now() - State.adminSession.loginAt;
+      const remaining = Math.max(0, CONFIG.ADMIN.SESSION_TIMEOUT - elapsed);
+      const min = Math.floor(remaining / 60000);
+      const sec = Math.floor((remaining % 60000) / 1000);
+      document.getElementById('adminSessionTimer').textContent = `${min}:${sec.toString().padStart(2,'0')}`;
+      if (remaining <= 0) { Admin.closePanel(); showToast('Sesi admin berakhir', 'error'); }
+    }, 1000);
+  },
+
+  initNav() {
+    document.getElementById('adminSidebar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.admin-nav-item');
+      if (!btn) return;
+      document.querySelectorAll('.admin-nav-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      Admin.renderSection(btn.dataset.admin);
+    });
+    document.getElementById('adminLogout').addEventListener('click', Admin.closePanel);
+    document.getElementById('adminFormClose').addEventListener('click', () => document.getElementById('adminFormModal').classList.remove('open'));
+    document.getElementById('adminFormModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
+  },
+
+  async renderSection(section) {
+    State.adminCurrentSection = section;
+    const content = document.getElementById('adminContent');
+    if (section === 'stats') Admin.renderStats(content);
+    else if (section === 'prompts') Admin.renderPrompts(content);
+    else if (section === 'categories') Admin.renderCategories(content);
+    else if (section === 'articles') Admin.renderArticles(content);
+    else if (section === 'backup') Admin.renderBackup(content);
+    else if (section === 'settings') Admin.renderSettings(content);
+  },
+
+  async renderStats(el) {
+    const pc = await DB.count(CONFIG.STORES.PROMPTS);
+    const cc = await DB.count(CONFIG.STORES.CATEGORIES);
+    const ac = await DB.count(CONFIG.STORES.ARTICLES);
+    el.innerHTML = `<h2 style="font-family:var(--font-heading);font-weight:800;font-size:1.4rem;margin-bottom:24px">Statistik</h2>
+      <div class="admin-stat-grid">
+        <div class="admin-stat-card"><div class="stat-icon" style="color:var(--accent-cyan)"><i class="fas fa-layer-group"></i></div><div class="stat-value">${pc}</div><div class="stat-label">Total Prompt</div></div>
+        <div class="admin-stat-card"><div class="stat-icon" style="color:var(--success)"><i class="fas fa-tags"></i></div><div class="stat-value">${cc}</div><div class="stat-label">Total Kategori</div></div>
+        <div class="admin-stat-card"><div class="stat-icon" style="color:var(--warning)"><i class="fas fa-newspaper"></i></div><div class="stat-value">${ac}</div><div class="stat-label">Total Artikel</div></div>
+        <div class="admin-stat-card"><div class="stat-icon" style="color:var(--accent-electric)"><i class="fas fa-eye"></i></div><div class="stat-value">${State.stats.views}</div><div class="stat-label">Total View</div></div>
+        <div class="admin-stat-card"><div class="stat-icon" style="color:var(--success)"><i class="fas fa-copy"></i></div><div class="stat-value">${State.stats.copies}</div><div class="stat-label">Total Copy</div></div>
+        <div class="admin-stat-card"><div class="stat-icon" style="color:var(--warning)"><i class="fas fa-star"></i></div><div class="stat-value">${State.stats.favorites}</div><div class="stat-label">Total Favorit</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div class="chart-container"><h4>Distribusi per Kategori</h4><canvas id="chartCategory"></canvas></div>
+        <div class="chart-container"><h4>Distribusi per Level</h4><canvas id="chartLevel"></canvas></div>
+      </div>`;
+    // Charts
+    const prompts = await DB.getAll(CONFIG.STORES.PROMPTS);
+    const catMap = {}; prompts.forEach(p => { catMap[p.category] = (catMap[p.category]||0)+1; });
+    const levelMap = { Pemula: 0, Menengah: 0, Expert: 0 }; prompts.forEach(p => { if (levelMap[p.level] !== undefined) levelMap[p.level]++; });
+    const colors = ['#00b4ff','#00e5ff','#0077ff','#00e676','#ffab00','#ff3d71','#a855f7','#f97316','#06b6d4','#8b5cf6','#ec4899','#14b8a6','#f59e0b','#6366f1','#10b981','#ef4444','#84cc16','#0ea5e9','#d946ef','#22d3ee'];
+    new Chart(document.getElementById('chartCategory'), { type:'doughnut', data:{ labels:Object.keys(catMap), datasets:[{data:Object.values(catMap), backgroundColor:colors.slice(0, Object.keys(catMap).length), borderWidth:0}] }, options:{ responsive:true, plugins:{ legend:{ position:'right', labels:{ color:'#8899b8', font:{size:11}, padding:8 } } } } });
+    new Chart(document.getElementById('chartLevel'), { type:'bar', data:{ labels:Object.keys(levelMap), datasets:[{ data:Object.values(levelMap), backgroundColor:['#00e676','#ffab00','#ff3d71'], borderRadius:8, borderSkipped:false }] }, options:{ responsive:true, plugins:{ legend:{display:false} }, scales:{ x:{ ticks:{color:'#8899b8'}, grid:{display:false} }, y:{ ticks:{color:'#8899b8'}, grid:{color:'rgba(255,255,255,0.05)'} } } } });
+  },
+
+  async renderPrompts(el) {
+    const prompts = await DB.getAll(CONFIG.STORES.PROMPTS);
+    el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+      <h2 style="font-family:var(--font-heading);font-weight:800;font-size:1.4rem">Kelola Prompt (${prompts.length})</h2>
+      <button class="btn btn-primary btn-sm" onclick="Admin.showPromptForm()"><i class="fas fa-plus"></i> Tambah Prompt</button>
+    </div>
+    <div class="admin-table-wrap"><table class="admin-table">
+      <thead><tr><th>Judul</th><th>Kategori</th><th>Level</th><th>Status</th><th>Aksi</th></tr></thead>
+      <tbody>${prompts.map(p => `<tr>
+        <td class="td-title">${Utils.escapeHtml(p.title)}</td>
+        <td>${Utils.escapeHtml(p.category)}</td>
+        <td><span class="card-level level-${p.level.toLowerCase()}">${p.level}</span></td>
+        <td><span class="status-badge status-${p.status}">${p.status==='active'?'Aktif':'Arsip'}</span></td>
+        <td style="white-space:nowrap">
+          <button class="btn-icon" onclick="Admin.showPromptForm('${p.id}')" title="Edit"><i class="fas fa-pen"></i></button>
+          <button class="btn-icon" onclick="Admin.duplicatePrompt('${p.id}')" title="Duplikasi"><i class="fas fa-clone"></i></button>
+          <button class="btn-icon" onclick="Admin.togglePromptStatus('${p.id}')" title="Arsip/Aktifkan"><i class="fas fa-${p.status==='active'?'archive':'check'}"></i></button>
+          <button class="btn-icon" style="color:var(--danger)" onclick="Admin.deletePrompt('${p.id}')" title="Hapus"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  },
+
+  async showPromptForm(id) {
+    const isEdit = !!id;
+    let p = { title:'', category:'', desc:'', tags:'', level:'Pemula', status:'active', prompt:'' };
+    if (isEdit) p = await DB.get(CONFIG.STORES.PROMPTS, id) || p;
+    const cats = await DB.getAll(CONFIG.STORES.CATEGORIES);
+    document.getElementById('adminFormTitle').textContent = isEdit ? 'Edit Prompt' : 'Tambah Prompt';
+    document.getElementById('adminFormBody').innerHTML = `
+      <div class="form-group"><label class="form-label">Judul</label><input type="text" id="af_title" value="${Utils.escapeHtml(p.title)}"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group"><label class="form-label">Kategori</label><select id="af_category">${cats.map(c=>`<option ${c.name===p.category?'selected':''}>${c.name}</option>`).join('')}</select></div>
+        <div class="form-group"><label class="form-label">Level</label><select id="af_level"><option ${p.level==='Pemula'?'selected':''}>Pemula</option><option ${p.level==='Menengah'?'selected':''}>Menengah</option><option ${p.level==='Expert'?'selected':''}>Expert</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Deskripsi</label><input type="text" id="af_desc" value="${Utils.escapeHtml(p.desc)}"></div>
+      <div class="form-group"><label class="form-label">Tags (pisah dengan koma)</label><input type="text" id="af_tags" value="${Array.isArray(p.tags)?p.tags.join(', '):p.tags||''}"></div>
+      <div class="form-group"><label class="form-label">Prompt Lengkap</label><textarea id="af_prompt" rows="8">${Utils.escapeHtml(p.prompt)}</textarea></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="document.getElementById('adminFormModal').classList.remove('open')">Batal</button>
+        <button class="btn btn-primary" onclick="Admin.savePrompt('${id||''}')"><i class="fas fa-save"></i> Simpan</button>
+      </div>`;
+    document.getElementById('adminFormModal').classList.add('open');
+  },
+
+  async savePrompt(id) {
+    const title = document.getElementById('af_title').value.trim();
+    const prompt = document.getElementById('af_prompt').value.trim();
+    if (!title || !prompt) { showToast('Judul dan Prompt wajib diisi', 'error'); return; }
+    const data = {
+      id: id || Utils.generateId(), title,
+      category: document.getElementById('af_category').value,
+      desc: document.getElementById('af_desc').value,
+      tags: document.getElementById('af_tags').value.split(',').map(t=>t.trim()).filter(Boolean),
+      level: document.getElementById('af_level').value,
+      status: document.getElementById('af_prompt') ? (await DB.get(CONFIG.STORES.PROMPTS, id))?.status || 'active' : 'active',
+      prompt
+    };
+    if (id) { const existing = await DB.get(CONFIG.STORES.PROMPTS, id); if (existing) data.status = existing.status; }
+    await DB.put(CONFIG.STORES.PROMPTS, data);
+    document.getElementById('adminFormModal').classList.remove('open');
+    Prompts.invalidate();
+    Admin.renderSection('prompts');
+    showToast(id ? 'Prompt diperbarui' : 'Prompt ditambahkan', 'success');
+  },
+
+  async duplicatePrompt(id) {
+    const p = await DB.get(CONFIG.STORES.PROMPTS, id);
+    if (!p) return;
+    const dup = { ...p, id: Utils.generateId(), title: p.title + ' (Copy)', tags: [...(p.tags||[])] };
+    await DB.put(CONFIG.STORES.PROMPTS, dup);
+    Prompts.invalidate();
+    Admin.renderSection('prompts');
+    showToast('Prompt diduplikasi', 'success');
+  },
+
+  async togglePromptStatus(id) {
+    const p = await DB.get(CONFIG.STORES.PROMPTS, id);
+    if (!p) return;
+    p.status = p.status === 'active' ? 'archived' : 'active';
+    await DB.put(CONFIG.STORES.PROMPTS, p);
+    Prompts.invalidate();
+    Admin.renderSection('prompts');
+    showToast(`Prompt ${p.status === 'active' ? 'diaktifkan' : 'diarsipkan'}`, 'info');
+  },
+
+  async deletePrompt(id) {
+    if (!confirm('Hapus prompt ini secara permanen?')) return;
+    await DB.delete(CONFIG.STORES.PROMPTS, id);
+    State.favorites = State.favorites.filter(f => f !== id);
+    State.saveFavorites(); UI.updateFavBadge();
+    Prompts.invalidate();
+    Admin.renderSection('prompts');
+    showToast('Prompt dihapus', 'info');
+  },
+
+  async renderCategories(el) {
+    const cats = await DB.getAll(CONFIG.STORES.CATEGORIES);
+    el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+      <h2 style="font-family:var(--font-heading);font-weight:800;font-size:1.4rem">Kelola Kategori (${cats.length})</h2>
+      <button class="btn btn-primary btn-sm" onclick="Admin.showCategoryForm()"><i class="fas fa-plus"></i> Tambah</button>
+    </div>
+    <div class="admin-table-wrap"><table class="admin-table">
+      <thead><tr><th>Nama Kategori</th><th>Aksi</th></tr></thead>
+      <tbody>${cats.map(c => `<tr><td>${Utils.escapeHtml(c.name)}</td><td>
+        <button class="btn-icon" onclick="Admin.showCategoryForm('${c.id}')" title="Edit"><i class="fas fa-pen"></i></button>
+        <button class="btn-icon" style="color:var(--danger)" onclick="Admin.deleteCategory('${c.id}')" title="Hapus"><i class="fas fa-trash"></i></button>
+      </td></tr>`).join('')}</tbody>
+    </table></div>`;
+  },
+
+  async showCategoryForm(id) {
+    const isEdit = !!id;
+    let c = { name: '' };
+    if (isEdit) c = await DB.get(CONFIG.STORES.CATEGORIES, id) || c;
+    document.getElementById('adminFormTitle').textContent = isEdit ? 'Edit Kategori' : 'Tambah Kategori';
+    document.getElementById('adminFormBody').innerHTML = `
+      <div class="form-group"><label class="form-label">Nama Kategori</label><input type="text" id="af_catname" value="${Utils.escapeHtml(c.name)}"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="document.getElementById('adminFormModal').classList.remove('open')">Batal</button>
+        <button class="btn btn-primary" onclick="Admin.saveCategory('${id||''}')"><i class="fas fa-save"></i> Simpan</button>
+      </div>`;
+    document.getElementById('adminFormModal').classList.add('open');
+  },
+
+  async saveCategory(id) {
+    const name = document.getElementById('af_catname').value.trim();
+    if (!name) { showToast('Nama kategori wajib diisi', 'error'); return; }
+    await DB.put(CONFIG.STORES.CATEGORIES, { id: id || Utils.generateId(), name });
+    document.getElementById('adminFormModal').classList.remove('open');
+    Admin.renderSection('categories');
+    showToast(id ? 'Kategori diperbarui' : 'Kategori ditambahkan', 'success');
+  },
+
+  async deleteCategory(id) {
+    if (!confirm('Hapus kategori ini?')) return;
+    await DB.delete(CONFIG.STORES.CATEGORIES, id);
+    Admin.renderSection('categories');
+    showToast('Kategori dihapus', 'info');
+  },
+
+  async renderArticles(el) {
+    const articles = await DB.getAll(CONFIG.STORES.ARTICLES);
+    el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+      <h2 style="font-family:var(--font-heading);font-weight:800;font-size:1.4rem">Kelola Artikel (${articles.length})</h2>
+      <button class="btn btn-primary btn-sm" onclick="Admin.showArticleForm()"><i class="fas fa-plus"></i> Tambah</button>
+    </div>
+    <div class="admin-table-wrap"><table class="admin-table">
+      <thead><tr><th>Judul</th><th>Aksi</th></tr></thead>
+      <tbody>${articles.map(a => `<tr><td class="td-title">${Utils.escapeHtml(a.title)}</td><td>
+        <button class="btn-icon" onclick="Admin.showArticleForm('${a.id}')" title="Edit"><i class="fas fa-pen"></i></button>
+        <button class="btn-icon" style="color:var(--danger)" onclick="Admin.deleteArticle('${a.id}')" title="Hapus"><i class="fas fa-trash"></i></button>
+      </td></tr>`).join('')}</tbody>
+    </table></div>`;
+  },
+
+  async showArticleForm(id) {
+    const isEdit = !!id;
+    let a = { title:'', icon:'fa-book', desc:'', content:'' };
+    if (isEdit) a = await DB.get(CONFIG.STORES.ARTICLES, id) || a;
+    document.getElementById('adminFormTitle').textContent = isEdit ? 'Edit Artikel' : 'Tambah Artikel';
+    document.getElementById('adminFormBody').innerHTML = `
+      <div class="form-group"><label class="form-label">Judul</label><input type="text" id="af_atitle" value="${Utils.escapeHtml(a.title)}"></div>
+      <div class="form-group"><label class="form-label">Icon (FontAwesome class)</label><input type="text" id="af_aicon" value="${a.icon||'fa-book'}" placeholder="fa-book"></div>
+      <div class="form-group"><label class="form-label">Deskripsi Singkat</label><input type="text" id="af_adesc" value="${Utils.escapeHtml(a.desc)}"></div>
+      <div class="form-group"><label class="form-label">Konten (Mendukung Markdown sederhana)</label><textarea id="af_acontent" rows="10">${Utils.escapeHtml(a.content)}</textarea></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="document.getElementById('adminFormModal').classList.remove('open')">Batal</button>
+        <button class="btn btn-primary" onclick="Admin.saveArticle('${id||''}')"><i class="fas fa-save"></i> Simpan</button>
+      </div>`;
+    document.getElementById('adminFormModal').classList.add('open');
+  },
+
+  async saveArticle(id) {
+    const title = document.getElementById('af_atitle').value.trim();
+    const content = document.getElementById('af_acontent').value.trim();
+    if (!title || !content) { showToast('Judul dan konten wajib diisi', 'error'); return; }
+    await DB.put(CONFIG.STORES.ARTICLES, { id: id || Utils.generateId(), title, icon: document.getElementById('af_aicon').value || 'fa-book', desc: document.getElementById('af_adesc').value, content });
+    document.getElementById('adminFormModal').classList.remove('open');
+    Admin.renderSection('articles');
+    showToast(id ? 'Artikel diperbarui' : 'Artikel ditambahkan', 'success');
+  },
+
+  async deleteArticle(id) {
+    if (!confirm('Hapus artikel ini?')) return;
+    await DB.delete(CONFIG.STORES.ARTICLES, id);
+    Admin.renderSection('articles');
+    showToast('Artikel dihapus', 'info');
+  },
+
+  async renderBackup(el) {
+    el.innerHTML = `<h2 style="font-family:var(--font-heading);font-weight:800;font-size:1.4rem;margin-bottom:24px">Backup & Restore</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div class="chart-container">
+          <h4><i class="fas fa-download" style="color:var(--accent-cyan);margin-right:8px"></i>Backup Database</h4>
+          <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:16px">Export seluruh database ke file JSON. Gunakan untuk backup atau migrasi.</p>
+          <button class="btn btn-primary" onclick="Tools.exportJSON()"><i class="fas fa-download"></i> Download Backup</button>
+        </div>
+        <div class="chart-container">
+          <h4><i class="fas fa-upload" style="color:var(--success);margin-right:8px"></i>Restore Database</h4>
+          <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:16px">Import file backup JSON untuk mengembalikan data. Data saat ini akan ditimpa.</p>
+          <input type="file" id="adminRestoreFile" accept=".json" style="margin-bottom:12px;padding:10px">
+          <button class="btn btn-success" onclick="Admin.restore()"><i class="fas fa-upload"></i> Restore</button>
+        </div>
+      </div>
+      <div class="chart-container" style="margin-top:24px">
+        <h4><i class="fas fa-triangle-exclamation" style="color:var(--warning);margin-right:8px"></i>Reset Database</h4>
+        <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:16px">Hapus semua data dan kembalikan ke data default. Tindakan ini tidak bisa dibatalkan.</p>
+        <button class="btn btn-danger btn-sm" onclick="Admin.resetDatabase()"><i class="fas fa-trash"></i> Reset ke Default</button>
+      </div>`;
+  },
+
+  async restore() {
+    const file = document.getElementById('adminRestoreFile')?.files[0];
+    if (!file) { showToast('Pilih file backup', 'error'); return; }
+    if (!confirm('Restore akan menimpa data saat ini. Lanjutkan?')) return;
+    await Tools.importFile(file);
+    Admin.renderSection('backup');
+  },
+
+  async resetDatabase() {
+    if (!confirm('PERINGATAN: Semua data akan dihapus dan dikembalikan ke default. Lanjutkan?')) return;
+    if (!confirm('Apakah Anda benar-benar yakin?')) return;
+    const stores = Object.values(CONFIG.STORES);
+    for (const store of stores) {
+      const items = await DB.getAll(store);
+      for (const item of items) await DB.delete(store, item.id);
+    }
+    await App.seedDatabase();
+    Prompts.invalidate();
+    Admin.renderSection(State.adminCurrentSection);
+    showToast('Database berhasil direset', 'success');
+  },
+
+  renderSettings(el) {
+    el.innerHTML = `<h2 style="font-family:var(--font-heading);font-weight:800;font-size:1.4rem;margin-bottom:24px">Pengaturan</h2>
+      <div class="chart-container">
+        <h4>Informasi Aplikasi</h4>
+        <div style="display:grid;gap:8px;margin-top:12px">
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-glass)"><span style="color:var(--text-secondary)">Nama Aplikasi</span><span>${CONFIG.APP_NAME}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-glass)"><span style="color:var(--text-secondary)">Versi</span><span>${CONFIG.VERSION}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-glass)"><span style="color:var(--text-secondary)">Database</span><span>${DB._db ? 'IndexedDB' : 'LocalStorage'}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0"><span style="color:var(--text-secondary)">Session Timeout</span><span>${Math.floor(CONFIG.ADMIN.SESSION_TIMEOUT/60000)} menit</span></div>
+        </div>
+      </div>
+      <div class="chart-container" style="margin-top:24px">
+        <h4>Statistik Penggunaan</h4>
+        <div style="display:grid;gap:8px;margin-top:12px">
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-glass)"><span style="color:var(--text-secondary)">Total View</span><span>${State.stats.views}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-glass)"><span style="color:var(--text-secondary)">Total Copy</span><span>${State.stats.copies}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-glass)"><span style="color:var(--text-secondary)">Total Favorit</span><span>${State.stats.favorites}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0"><span style="color:var(--text-secondary)">Riwayat Entries</span><span>${State.history.length}</span></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="margin-top:16px" onclick="if(confirm('Reset statistik?')){State.stats={views:0,copies:0,favorites:0};State.saveStats();Admin.renderSection('settings');showToast('Statistik direset','info');}"><i class="fas fa-rotate-left"></i> Reset Statistik</button>
+      </div>`;
+  }
+};
+
+/* ======================================
+   FALLBACK COPY
+====================================== */
+Utils.fallbackCopy = function(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch {}
+  document.body.removeChild(ta);
+};
+
+/* ======================================
+   APP INITIALIZATION
+====================================== */
+const App = {
+  async seedDatabase() {
+    const pc = await DB.count(CONFIG.STORES.PROMPTS);
+    if (pc > 0) return; // Already seeded
+    console.log('Seeding database...');
+    await DB.putAll(CONFIG.STORES.CATEGORIES, DEFAULT_CATEGORIES.map((n, i) => ({ id: 'cat-' + (i+1), name: n })));
+    await DB.putAll(CONFIG.STORES.PROMPTS, DEFAULT_PROMPTS);
+    await DB.putAll(CONFIG.STORES.ARTICLES, DEFAULT_ARTICLES);
+    console.log('Database seeded with', DEFAULT_PROMPTS.length, 'prompts,', DEFAULT_CATEGORIES.length, 'categories,', DEFAULT_ARTICLES.length, 'articles');
+  },
+
+  async init() {
+    await DB.init();
+    await App.seedDatabase();
+    Nav.init();
+    Prompts.initFilters();
+    Builder.init();
+    Tools.init();
+    Knowledge.init();
+    Admin.initSecretTrigger();
+    Admin.initLogin();
+    Admin.initNav();
+    UI.updateFavBadge();
+    UI.initTabs();
+    UI.updateHomeStats();
+    // Keyboard shortcut
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('detailModal').classList.remove('open');
+        document.getElementById('articleModal').classList.remove('open');
+        document.getElementById('adminFormModal').classList.remove('open');
+        if (document.getElementById('adminLoginOverlay').classList.contains('open')) document.getElementById('adminLoginOverlay').classList.remove('open');
+      }
+    });
+    console.log(`%c${CONFIG.APP_NAME} v${CONFIG.VERSION}`, 'color:#00e5ff;font-size:16px;font-weight:bold');
+  }
+};
+
+// Start
+document.addEventListener('DOMContentLoaded', App.init);
+</script>
+</body>
+</html>
